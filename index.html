@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1677e8"><meta name="description" content="Новоселье Продакшен — молодёжная творческая студия. Смотри серии, следи за съёмками и новостями.">
+<title>Новоселье Продакшен — официальный сайт</title>
+<style>
+:root{--bg:#07131a;--panel:#10242a;--muted:#aab4ca;--pink:#35c98a;--blue:#55c7e8;--line:#25314b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1d2b50 0,transparent 42%),var(--bg);color:#f5f7ff;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16}.brand{font-weight:900;letter-spacing:.11em;font-size:15px}.brand span{color:var(--pink)}.navlinks{display:flex;gap:26px;color:#c1cbe0;font-size:14px}.navlinks a:hover{color:white}.hero{padding:76px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center}.eyebrow{color:#79e5b6;text-transform:uppercase;letter-spacing:.22em;font-size:11px;font-weight:800}.hero h1{font-size:clamp(42px,6vw,76px);line-height:.98;margin:18px 0 18px;letter-spacing:-.055em}.hero h1 span{color:var(--pink)}.lead{color:#b9c4da;line-height:1.7;max-width:570px;font-size:16px}.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:10px;font-weight:800;font-size:14px;background:linear-gradient(110deg,#35c98a,#168bba);box-shadow:0 10px 35px #35c98a33}.btn.secondary{background:#ffffff0b;border:1px solid #ffffff25;box-shadow:none}.poster{min-height:440px;border-radius:22px;position:relative;overflow:hidden;border:1px solid #ffffff20;background:linear-gradient(180deg,#0b1428aa,#080b16ee),radial-gradient(circle at 50% 70%,#2d70a8,#10182d 52%,#090d19);box-shadow:0 25px 80px #0008;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px}.poster:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 54px,#ffffff08 55px 56px),linear-gradient(180deg,transparent 55%,#050914 100%)}.poster-content{position:relative}.poster small{letter-spacing:.4em;color:#d4d8e8}.poster h2{font-size:clamp(40px,5vw,62px);line-height:.9;margin:28px 0 12px;font-weight:1000;font-style:italic;text-transform:uppercase;text-shadow:0 5px 25px #000}.poster h2 span{display:block;color:#55c7e8}.poster p{color:#d5dced;letter-spacing:.12em;font-size:11px}.poster .figures{font-size:72px;letter-spacing:-20px;margin-top:32px;filter:drop-shadow(0 10px 18px #000)}section{padding:48px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.section-head h2{font-size:30px;margin:8px 0 0;letter-spacing:-.03em}.muted{color:var(--muted);font-size:14px}.episode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.episode{background:linear-gradient(150deg,#151f35,#0d1322);border:1px solid #ffffff12;border-radius:16px;overflow:hidden;transition:.2s}.episode:hover{transform:translateY(-4px);border-color:#35c98a66}.thumb{height:165px;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 70%,#376b9c,#17223b 60%,#0b1020)}.thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070b16aa,transparent 65%)}.thumb .symbol{font-size:50px;opacity:.9}.epnum{position:absolute;z-index:1;left:14px;top:13px;background:#080b16bb;border:1px solid #ffffff2a;border-radius:7px;padding:6px 9px;font-size:11px;font-weight:800}.epbody{padding:17px}.epbody h3{margin:0 0 8px;font-size:17px}.epbody p{margin:0;color:#aebbd2;font-size:13px;line-height:1.55}.epmeta{display:flex;justify-content:space-between;margin-top:16px;color:#8492ac;font-size:11px}.play{color:#79e5b6;font-weight:800}.about{display:grid;grid-template-columns:1fr 1fr;gap:24px}.about-card,.news-card{padding:26px;border-radius:17px;background:#11182a;border:1px solid #ffffff12}.about-card h3{margin-top:0}.about-card p{color:#b6c1d6;line-height:1.7;font-size:14px}.news-card{display:flex;gap:15px;align-items:flex-start}.news-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#35c98a22;color:#79e5b6;font-size:20px;flex:none}.news-card h3{margin:2px 0 7px;font-size:16px}.news-card p{margin:0;color:#aebbd2;font-size:13px;line-height:1.5}.footer{border-top:1px solid #ffffff16;padding:28px 0 38px;color:#8794ad;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.notice{font-size:12px;color:#8593ad;margin-top:16px}
+@media(max-width:760px){.nav{height:auto;padding:18px 0;align-items:flex-start;gap:16px}.navlinks{gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:12px}.hero{grid-template-columns:1fr;padding:48px 0 28px}.poster{min-height:330px}.episode-grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}}@media(max-width:480px){.episode-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.navlinks{max-width:180px}}
+.navlinks a[href="team.html"]{color:#79e5b6;font-weight:800}
+
+/* Светлая тема сайта и кабинета */
+:root{--bg:#ffffff;--panel:#f4f7f8;--muted:#586777;--line:#dce4e8;color-scheme:light}
+body{background:#fff!important;color:#17232d!important}
+.nav{border-bottom:1px solid #e3e9ed}
+.navlinks{color:#536271}
+.navlinks a:hover{color:#119b78}
+.hero h1{color:#17232d}
+.lead,.muted,.notice{color:#586777!important}
+.btn.secondary{background:#f3f6f7;border:1px solid #d5dfe4;color:#263743}
+.poster{background:#f1f5f7;border:1px solid #dce5e9;box-shadow:0 18px 45px #182b3818}
+.poster:before{background:linear-gradient(180deg,#ffffff08,transparent)}
+.episode,.about-card,.news-card{background:#fff;border:1px solid #e0e7eb;box-shadow:0 8px 24px #172b3809}
+.episode:hover{border-color:#35c98a88}
+.epbody p,.about-card p,.news-card p{color:#586777}
+.thumb{background:linear-gradient(135deg,#eaf1f4,#dce8ed)}
+.thumb:after{background:linear-gradient(0deg,#172b3820,transparent 65%)}
+.epnum{background:#fff;color:#263743;border:1px solid #dce5e9}
+.footer{border-top:1px solid #e3e9ed;color:#647482}
+#adminOverlay,#watchOverlay{background:#17232d66}
+.adminBox{background:#fff;color:#17232d;border:1px solid #dce5e9;box-shadow:0 25px 80px #10203033}
+.adminTop{border-bottom:1px solid #e3e9ed}
+.adminTop p,.muted{color:#586777}
+.adminBox label{color:#344653}
+.adminBox input,.adminBox textarea,.adminBox select{background:#fff;color:#17232d;border:1px solid #cbd7de}
+.adminSection,.adminPanel{background:#f7f9fa;color:#17232d;border:1px solid #e0e7eb}
+.adminEntry,.dataEntry{background:#fff;color:#17232d;border:1px solid #e0e7eb}
+.adminEntry small,.dataEntry small,.hint{color:#647482}
+.tabBtn{background:#edf2f4;color:#344653}
+.tabBtn.active{background:#dff7ee;color:#087e61;border-color:#9bdcc5}
+.watchBox{background:#fff;color:#17232d;border:1px solid #cbd7de}
+.poster-editor-preview{width:min(360px,100%);height:260px;background:#edf2f4;border:1px dashed #b9c8d0;border-radius:12px;display:grid;place-items:center;overflow:hidden;margin:12px 0}
+.poster-editor-preview img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+#posterAdminTrigger img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+@media(max-width:700px){.poster-editor-preview{height:210px}}
+
+</style>
+</head><body>
+<header class="wrap nav"><a class="brand" id="secretBrand" href="#top">НОВОСЕЛЬЕ <span>ПРОДАКШЕН</span></a><nav class="navlinks"><a href="#episodes">Серии</a><a href="#about">О студии</a><a href="#news">Новости</a><a href="#admin" id="openAdminLink">Кабинет команды</a></nav></header>
+<main id="top" class="wrap">
+<section class="hero"><div><div class="eyebrow">Независимая молодёжная студия</div><h1>Истории,<br>которые <span>затягивают.</span></h1><p class="lead">Добро пожаловать в «Новоселье Продакшен» — место, где рождаются собственные сериалы, герои и целые миры. Смотри премьеры и следи за новыми выпусками.</p><div class="actions"><a class="btn" href="#episodes">▶ Смотреть сериал</a><a class="btn secondary" href="#about">О проекте</a></div></div>
+<div class="poster" id="posterAdminTrigger" aria-label="Постер проекта">
+<img src="data:image/webp;base64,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" alt="Постер сериала Школьный День">
+</div></section>
+<section id="episodes"><div class="section-head"><div><div class="eyebrow">Смотри онлайн</div><h2>Сериал «Школьный День»</h2></div><div class="muted">Первый сезон · скоро</div></div><div class="episode-grid" id="episodeGrid"></div><p class="notice" id="episodeNotice">Это макет страницы сериала. Видео появятся здесь, когда будут готовы серии.</p></section>
+<section id="about"><div class="section-head"><div><div class="eyebrow">Кто мы</div><h2>О студии</h2></div></div><div class="about"><div class="about-card"><h3>Новоселье Продакшен</h3><p>Небольшая творческая студия, которая создаёт свои истории. Здесь будут публиковаться серии, трейлеры, постеры и новости проектов.</p></div><div class="about-card"><h3>Наш первый проект</h3><p>«Школьный День» — молодёжная история о друзьях, которые после уроков оказываются в загадочной версии своей школы. Чтобы вернуться домой, им нужно найти все части пароля.</p></div></div></section>
+<section id="news"><div class="section-head"><div><div class="eyebrow">Будь в курсе</div><h2>Новости проекта</h2></div></div><div id="newsList"><div class="news-card"><div class="news-icon">✦</div><div><h3>Сайт открыт!</h3><p>Это первая версия сайта «Новоселье Продакшен». Следи за обновлениями — здесь появятся новости о съёмках, трейлеры и даты выхода серий.</p></div></div></div></section>
+</main><footer class="wrap footer"><span>© 2026 Новоселье Продакшен</span><span>Собственные истории. Большие приключения.</span></footer>
+<style>
+#adminOverlay,#watchOverlay{display:none;position:fixed;inset:0;background:#020b0fee;backdrop-filter:blur(13px);z-index:99;align-items:center;justify-content:center;padding:16px}
+#adminOverlay.open,#watchOverlay.open{display:flex}
+.adminBox{width:min(1040px,100%);max-height:94vh;overflow:auto;background:linear-gradient(145deg,#102b2d,#0a1820);border:1px solid #55c7e866;border-radius:22px;padding:clamp(16px,3vw,30px);box-shadow:0 30px 100px #000c}
+.adminTop{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid #ffffff20}
+.adminTop h2{margin:0;font-size:25px}.adminTop p,.muted{color:#a9c5c9}
+.adminBox label{display:block;color:#c7e1df;font-size:12px;font-weight:800;margin:13px 0 6px}
+.adminBox input,.adminBox textarea,.adminBox select{width:100%;padding:12px 13px;border:1px solid #31545a;border-radius:10px;background:#07171d;color:white;font:inherit;outline:none}
+.adminBox textarea{min-height:90px;resize:vertical}
+.adminBox button,.siteBtn{border:0;border-radius:10px;padding:11px 16px;font-weight:850;cursor:pointer;background:linear-gradient(110deg,#28b978,#168fba);color:white}
+.adminBox button.alt{background:#173942;color:#e5ffff;border:1px solid #ffffff20}
+.adminBox button.danger{background:#71394a}
+.adminActions,.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.tabs{margin:18px 0}.tabs button.active{background:linear-gradient(110deg,#28b978,#168fba)}
+.tab{display:none}.tab.active{display:block}
+.adminGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.adminSection,.adminPanel{padding:17px;border-radius:15px;background:#07171dcc;border:1px solid #ffffff18;margin-bottom:14px}
+.adminSection h3,.adminPanel h3{margin:0 0 9px}
+.adminEntry,.dataEntry{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;background:#12313a;border:1px solid #ffffff12;border-radius:11px;margin-top:9px}
+.adminEntry small,.dataEntry small{color:#a9c5c9}
+.auth{max-width:430px;margin:6vh auto}
+.hint{font-size:12px;line-height:1.55;color:#9eb8bc}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat{padding:14px;border:1px solid #ffffff18;background:#ffffff08;border-radius:13px}
+.stat b{display:block;font-size:24px}.stat span{font-size:11px;color:#a9c5c9}
+#watchOverlay{z-index:110}.watchBox{width:min(900px,100%);background:#10242a;border:1px solid #55c7e8;border-radius:16px;padding:18px}
+#watchFrame,#watchVideo{width:100%;aspect-ratio:16/9;background:#000;margin-top:12px;border:0;border-radius:10px}
+@media(max-width:700px){.adminGrid{grid-template-columns:1fr}.adminEntry,.dataEntry{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(3,1fr)}}
+</style>
+<style>
+
+/* Боковая вертикальная навигация админ-панели */
+#app{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:20px;align-items:start}
+#app>.stats{grid-column:1/-1;width:100%}
+#app>.tabs{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:stretch;gap:7px;margin:0;padding:10px;background:#f3f6f7;border:1px solid #dce5e9;border-radius:14px;position:sticky;top:12px}
+#app>.tabs .tabBtn{width:100%;text-align:left;justify-content:flex-start;padding:12px 13px;border-radius:9px;background:transparent;color:#344653;border:1px solid transparent;white-space:normal}
+#app>.tabs .tabBtn:hover{background:#e8f1ef}
+#app>.tabs .tabBtn.active{background:#dff7ee;color:#087e61;border-color:#9bdcc5}
+#app>.tab{grid-column:2;grid-row:2;min-width:0;margin:0}
+#app>.tab.active{display:block}
+@media(max-width:700px){
+ #app{grid-template-columns:125px minmax(0,1fr);column-gap:10px}
+ #app>.tabs{padding:6px;gap:5px}
+ #app>.tabs .tabBtn{font-size:12px;padding:10px 7px}
+}
+@media(max-width:430px){
+ #app{grid-template-columns:1fr}
+ #app>.stats{grid-column:1}
+ #app>.tabs{grid-column:1;grid-row:auto;position:static;display:grid;grid-template-columns:1fr 1fr}
+ #app>.tab{grid-column:1;grid-row:auto}
+}
+</style>
+<style>
+/* ===== NOVOSELYE PRODUCTION / complete youth visual refresh ===== */
+:root{
+ --bg:#f7fbff;--panel:#ffffff;--muted:#607286;--line:#e1eaf2;
+ --green:#12b981;--blue:#1677e8;--ink:#12263a;--soft-blue:#eaf4ff;--soft-green:#e8fbf3;
+ color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:linear-gradient(180deg,#f3f9ff 0%,#fff 48%,#f4fcf8 100%)!important;color:var(--ink)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 5% 8%,#b9dcff66,transparent 28%),radial-gradient(circle at 95% 35%,#b8f4dc66,transparent 25%)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid #dfeaf2;padding:0 4px;position:relative;z-index:3}
+.brand{font-size:14px;font-weight:950;letter-spacing:.08em;color:#142d46}
+.brand span{color:var(--green)}
+.navlinks{display:flex;align-items:center;gap:8px;color:#496176;font-size:13px;font-weight:750}
+.navlinks a{padding:10px 13px;border-radius:999px;transition:.2s}
+.navlinks a:hover{background:#e8f3ff;color:var(--blue)}
+.navlinks a#openAdminLink{background:linear-gradient(110deg,var(--green),var(--blue));color:#fff;box-shadow:0 8px 20px #1677e826}
+.hero{padding:82px 0 74px;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#087e61;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:900}
+.eyebrow:before{content:"";width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--blue))}
+.hero h1{font-size:clamp(44px,6.6vw,82px);line-height:.98;margin:20px 0 22px;letter-spacing:-.065em;font-weight:950;color:#102941}
+.hero h1 span{background:linear-gradient(100deg,var(--green),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#5d7185;line-height:1.8;max-width:570px;font-size:16px}
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn,.siteBtn{display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;border-radius:13px;font-weight:850;font-size:14px;background:linear-gradient(110deg,var(--green),var(--blue));color:#fff!important;box-shadow:0 10px 25px #1688ba2b;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer}
+.btn:hover,.siteBtn:hover{transform:translateY(-2px);box-shadow:0 14px 28px #1688ba3d}
+.btn.secondary{background:#fff;border:1px solid #dce8f1;color:#29445b!important;box-shadow:0 5px 16px #163c580a}
+.poster{min-height:450px;width:100%;border-radius:28px;position:relative;overflow:hidden;border:1px solid #d8e8f1;background:linear-gradient(145deg,#dff5ed,#dcecff 58%,#f4fbff);box-shadow:0 28px 65px #1c5b7c1c;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.poster:hover{transform:translateY(-5px) rotate(.3deg);box-shadow:0 34px 75px #1c5b7c2a}
+.poster:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 15%,#fff9,transparent 28%),linear-gradient(135deg,#12b98115,#1677e815);pointer-events:none}
+#posterAdminTrigger img{position:relative;z-index:1;width:100%;height:100%;max-height:510px;object-fit:contain;display:block;border-radius:18px}
+section{padding:62px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}
+.section-head h2{font-size:clamp(27px,4vw,38px);margin:10px 0 0;letter-spacing:-.045em;color:#142d46}
+.muted{color:#667b8f!important;font-size:14px}
+.episode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.episode{background:#fff;border:1px solid #e1eaf2;border-radius:20px;overflow:hidden;transition:.22s;box-shadow:0 8px 25px #173c5508}
+.episode:hover{transform:translateY(-5px);border-color:#9bdcc8;box-shadow:0 18px 38px #173c5515}
+.thumb{height:180px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#d9f6eb,#d9eaff 70%,#f4fbff)}
+.thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d3d5a12,transparent 65%)}
+.thumb .symbol{font-size:52px;color:var(--blue);opacity:.9;z-index:1}
+.epnum{position:absolute;z-index:2;left:14px;top:13px;background:#fff;border:1px solid #dce8f1;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:900;color:#36556d}
+.epbody{padding:19px}.epbody h3{margin:0 0 8px;font-size:18px;color:#17334b}.epbody p{margin:0;color:#62788c;font-size:13px;line-height:1.65}.epmeta{display:flex;justify-content:space-between;gap:10px;margin-top:17px;color:#7a8ea0;font-size:11px}.play{color:#078b68;font-weight:900}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.about-card,.news-card{padding:28px;border-radius:20px;background:#fff;border:1px solid #e1eaf2;box-shadow:0 8px 25px #173c5508}
+.about-card h3{margin:0 0 10px;color:#17334b;font-size:19px}.about-card p{color:#607589;line-height:1.8;font-size:14px;margin:0}
+.news-card{display:flex;gap:17px;align-items:flex-start}.news-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#dff8ed,#e1efff);color:#087e79;font-size:22px;flex:none}.news-card h3{margin:2px 0 7px;font-size:17px;color:#17334b}.news-card p{margin:0;color:#607589;font-size:14px;line-height:1.7}
+.footer{border-top:1px solid #e0eaf1;padding:30px 0 40px;color:#718497;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.notice{font-size:13px;color:#718497;margin-top:16px}
+/* Admin overlay and dashboard */
+#adminOverlay,#watchOverlay{display:none;position:fixed;inset:0;background:#102b3c70;backdrop-filter:blur(12px);z-index:99;align-items:center;justify-content:center;padding:clamp(8px,2vw,22px)}
+#adminOverlay.open,#watchOverlay.open{display:flex}
+.adminBox{width:min(1180px,100%);max-height:95vh;overflow:auto;background:#fff;border:1px solid #dbe8f0;border-radius:24px;padding:clamp(16px,2.6vw,30px);box-shadow:0 30px 100px #102f4650;color:#142d46}
+.adminTop{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid #e4edf3}
+.adminTop h2{margin:0;font-size:clamp(19px,3vw,26px);font-weight:950;letter-spacing:-.035em;color:#142d46}
+.adminTop p{margin:5px 0 0;color:#718497;font-size:12px}
+.adminBox label{display:block;color:#38546a;font-size:12px;font-weight:850;margin:13px 0 6px}
+.adminBox input,.adminBox textarea,.adminBox select{width:100%;padding:12px 13px;border:1px solid #d5e2eb;border-radius:11px;background:#fbfdff;color:#18344b;font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+.adminBox input:focus,.adminBox textarea:focus,.adminBox select:focus{border-color:#4ca7e8;box-shadow:0 0 0 3px #1677e817}
+.adminBox textarea{min-height:90px;resize:vertical}
+.adminBox button{border:0;border-radius:11px;padding:11px 16px;font-weight:850;cursor:pointer;background:linear-gradient(110deg,var(--green),var(--blue));color:white;transition:.18s}
+.adminBox button:hover{filter:brightness(1.03);transform:translateY(-1px)}
+.adminBox button.alt{background:#edf5fb;color:#31536d;border:1px solid #dce8f1}
+.adminBox button.danger{background:#fff0f0;color:#b43d4a;border:1px solid #f4d5d8}
+.adminActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.adminPanel,.adminSection{padding:19px;border-radius:17px;background:#f8fbfd;border:1px solid #e2ebf1;margin-bottom:14px}
+.adminSection h3,.adminPanel h3{margin:0 0 9px;color:#18364e}
+.adminEntry,.dataEntry{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;background:#fff;border:1px solid #e2ebf1;border-radius:13px;margin-top:9px;color:#18364e}
+.adminEntry small,.dataEntry small{color:#72869a}
+.auth{max-width:440px;margin:5vh auto}
+.hint{font-size:12px;line-height:1.6;color:#718497}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px;grid-column:1/-1}
+.stat{padding:15px 17px;border:1px solid #deebf2;background:linear-gradient(135deg,#f2fbf7,#f1f7ff);border-radius:15px}
+.stat b{display:block;font-size:26px;line-height:1.2;color:#176e91}.stat span{font-size:11px;color:#718497;font-weight:750}
+#app[hidden],#auth[hidden],.tab[hidden]{display:none!important}
+#app{display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px;align-items:start}
+#app>.stats{grid-column:1/-1;grid-row:1}
+#app>.tabs{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0;padding:9px;background:#f4f9fc;border:1px solid #e0eaf1;border-radius:17px;position:sticky;top:10px}
+#app>.tabs .tabBtn{width:100%;text-align:left;justify-content:flex-start;padding:12px 13px;border-radius:11px;background:transparent;color:#4a6478;border:1px solid transparent;white-space:normal}
+#app>.tabs .tabBtn:hover{background:#eaf4fb;color:#176eaa}
+#app>.tabs .tabBtn.active{background:linear-gradient(110deg,#e1f8ed,#e6f2ff);color:#087b69;border-color:#c5eadc}
+#app>.tab{grid-column:2;grid-row:2;min-width:0;margin:0;padding:0}
+#app>.tab.active{display:block}
+.adminGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:0}
+.poster-editor-preview{width:min(360px,100%);height:260px;background:#f0f6fa;border:1px dashed #c3d5e0;border-radius:14px;display:grid;place-items:center;overflow:hidden;margin:12px 0}
+.poster-editor-preview img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+#watchOverlay{z-index:110}.watchBox{width:min(900px,100%);background:#fff;border:1px solid #cfe0eb;border-radius:20px;padding:18px;color:#142d46;box-shadow:0 25px 80px #102f4650}
+#watchFrame,#watchVideo{width:100%;aspect-ratio:16/9;background:#07131a;margin-top:12px;border:0;border-radius:12px}
+@media(max-width:760px){.nav{height:auto;min-height:72px;padding:16px 0;align-items:flex-start;flex-direction:column}.navlinks{width:100%;gap:3px;flex-wrap:wrap}.navlinks a{padding:8px 10px}.hero{grid-template-columns:1fr;padding:48px 0 35px;gap:30px}.poster{min-height:320px}.episode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr}.adminGrid{grid-template-columns:1fr}.adminEntry,.dataEntry{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(3,1fr)}#app{grid-template-columns:145px minmax(0,1fr);column-gap:10px}#app>.tabs{padding:6px;gap:4px}#app>.tabs .tabBtn{font-size:12px;padding:10px 8px}}
+@media(max-width:480px){.episode-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.hero h1{font-size:clamp(42px,13vw,60px)}#app{grid-template-columns:1fr}#app>.stats{grid-column:1;grid-row:1}#app>.tabs{grid-column:1;grid-row:2;position:static;display:grid;grid-template-columns:1fr 1fr}#app>.tab{grid-column:1;grid-row:3}.stats{gap:6px}.stat{padding:11px}.stat b{font-size:21px}.adminTop{align-items:flex-start;flex-direction:column}.adminBox{padding:14px;border-radius:18px}.poster{min-height:270px}}
+
+</style>
+<div id="adminOverlay">
+ <div class="adminBox">
+  <div class="adminTop"><div><h2>Кабинет Новоселье Продакшен</h2><p>Единая панель управления · серии · съёмки · сценарий · команда</p></div><div class="adminActions"><span id="who" class="hint"></span><button class="alt" id="logout" hidden>Выйти</button><button class="alt" id="adminClose">Закрыть ✕</button></div></div>
+  <section id="auth" class="adminPanel auth">
+   <h3>Вход в кабинет</h3><p class="hint">Используй выданные администратором логин и пароль. Сессия сохраняется при закрытии сайта.</p>
+   <label for="email">Электронная почта</label><input id="email" type="email" autocomplete="username" placeholder="name@example.com">
+   <label for="password">Пароль</label><input id="password" type="password" autocomplete="current-password" placeholder="Пароль">
+   <div class="adminActions"><button id="login">Войти</button></div><p id="authStatus" class="hint">Подключи проект Supabase в настройках кода.</p>
+  </section>
+  <section id="app" hidden>
+   <div class="stats"><div class="stat"><b id="statEpisodes">0</b><span>Серий</span></div><div class="stat"><b id="statShoots">0</b><span>Съёмок</span></div><div class="stat"><b id="statUsers">0</b><span>Пользователей</span></div></div>
+   <div class="tabs">
+    <button class="tabBtn active" data-tab="episodes">🎬 Серии</button>
+    <button class="tabBtn" data-tab="shoots">📅 Съёмки</button>
+    <button class="tabBtn" data-tab="script">📖 Сценарий</button>
+    <button class="tabBtn adminOnly" data-tab="homepage" hidden>✏️ Главная страница</button>
+    <button class="tabBtn adminOnly" data-tab="news" hidden>📰 Новости</button>
+    <button class="tabBtn adminOnly" data-tab="poster" hidden>🖼 Постер</button>
+    <button class="tabBtn adminOnly" data-tab="users" hidden>👥 Пользователи</button>
+   </div>
+   <section id="tab-episodes" class="tab active">
+    <div class="adminGrid">
+     <div class="adminSection"><h3 id="episodeFormTitle">＋ Добавить серию</h3>
+      <label>Название</label><input id="epTitle" placeholder="Название серии">
+      <label>Сезон и номер</label><input id="epNumber" placeholder="1 сезон · 1 серия">
+      <label>Описание</label><textarea id="epDescription" placeholder="Краткое описание"></textarea>
+      <label>Ссылка на видео</label><input id="epUrl" type="url" placeholder="YouTube, Vimeo или MP4">
+      <div class="adminActions"><button id="saveEpisode">Опубликовать</button><button class="alt" id="cancelEpisode" hidden>Отмена</button></div>
+     </div>
+     <div class="adminSection"><h3>Управление сериями</h3><input id="episodeSearch" placeholder="Поиск по названию"><div id="adminEpisodeList"></div></div>
+    </div>
+   </section>
+   <section id="tab-shoots" class="tab">
+    <div class="adminGrid">
+     <div class="adminSection"><h3 id="shootFormTitle">＋ Добавить съёмку</h3>
+      <label>Название</label><input id="shootTitle">
+      <label>Дата и время</label><input id="shootDate" type="datetime-local">
+      <label>Место</label><input id="shootPlace">
+      <label>Участники</label><input id="shootPeople" placeholder="Имена через запятую">
+      <label>Описание и сцены</label><textarea id="shootNotes"></textarea>
+      <div class="adminActions"><button id="saveShoot">Сохранить</button><button class="alt" id="cancelShoot">Отмена</button></div>
+     </div>
+     <div class="adminSection"><h3>Расписание съёмок</h3><div id="shootList"></div></div>
+    </div>
+   </section>
+   <section id="tab-script" class="tab">
+    <div class="adminPanel"><h3>Общий сценарий проекта</h3><p class="hint">Одна актуальная версия сценария, доступная участникам команды на просмотр.</p><textarea id="scriptText" style="min-height:360px" placeholder="Сцена 1&#10;Персонаж: реплика..."></textarea><div class="adminActions"><button id="saveScript">Сохранить сценарий</button></div></div>
+   </section>
+   <section id="tab-homepage" class="tab">
+    <div class="adminPanel">
+     <h3>Редактирование блоков главной страницы</h3>
+     <p class="hint">Изменяй заголовки и описания карточек «О студии» и «Новости проекта». После сохранения изменения появятся на главной странице у всех посетителей.</p>
+     <div class="adminGrid">
+      <div class="adminSection">
+       <h3>Раздел «О студии»</h3>
+       <label>Маленькая надпись над заголовком</label><input id="homeAboutEyebrow">
+       <label>Заголовок раздела</label><input id="homeAboutTitle">
+       <label>Заголовок первой карточки</label><input id="homeAboutCardTitle">
+       <label>Текст первой карточки</label><textarea id="homeAboutCardText"></textarea>
+      </div>
+      <div class="adminSection">
+       <h3>Карточка первого проекта</h3>
+       <label>Заголовок карточки</label><input id="homeProjectTitle">
+       <label>Описание проекта</label><textarea id="homeProjectText"></textarea>
+      </div>
+      <div class="adminSection">
+       <h3>Раздел «Новости проекта»</h3>
+       <label>Маленькая надпись над заголовком</label><input id="homeNewsEyebrow">
+       <label>Заголовок раздела</label><input id="homeNewsTitle">
+       <label>Заголовок новости</label><input id="homeNewsCardTitle">
+       <label>Текст новости</label><textarea id="homeNewsCardText"></textarea>
+      </div>
+     </div>
+     <div class="adminActions"><button id="saveHomepageContent">Сохранить изменения</button></div>
+     <p id="homepageStatus" class="hint" aria-live="polite"></p>
+    </div>
+   </section>
+   <section id="tab-news" class="tab">
+    <div class="adminGrid">
+     <div class="adminSection">
+      <h3 id="newsFormTitle">＋ Добавить новость</h3>
+      <label>Заголовок новости</label><input id="newsPostTitle" maxlength="120" placeholder="Например: Начались съёмки новой серии">
+      <label>Текст новости</label><textarea id="newsPostText" maxlength="2000" placeholder="Расскажи, что нового в проекте..."></textarea>
+      <label>Дата публикации</label><input id="newsPostDate" type="date">
+      <div class="adminActions"><button id="saveNewsPost">Опубликовать новость</button><button class="alt" id="cancelNewsEdit" hidden>Отмена</button></div>
+      <p id="newsAdminStatus" class="hint" aria-live="polite"></p>
+     </div>
+     <div class="adminSection"><h3>Опубликованные новости</h3><div id="adminNewsList"></div></div>
+    </div>
+   </section>
+   <section id="tab-poster" class="tab">
+    <div class="adminPanel">
+     <h3>Изменение главного постера</h3>
+     <p class="hint">Выбери изображение JPG, PNG или WebP. После загрузки оно появится на главной странице у всех посетителей.</p>
+     <div class="poster-editor-preview"><img id="posterPreview" alt="Предпросмотр постера"></div>
+     <label for="posterFile">Новый постер</label>
+     <input id="posterFile" type="file" accept="image/png,image/jpeg,image/webp">
+     <div class="adminActions"><button id="uploadPoster">Загрузить и опубликовать</button></div>
+     <p id="posterStatus" class="hint" aria-live="polite"></p>
+    </div>
+   </section>
+   <section id="tab-users" class="tab">
+    <div class="adminPanel"><h3>Пользователи команды</h3><p class="hint">Здесь отображаются созданные аккаунты. Создание аккаунта выполняется в Supabase Auth; здесь назначаются логин, имя и роль.</p><div id="userList"></div></div>
+   </section>
+  </section>
+ </div>
+</div>
+<div id="watchOverlay"><div class="watchBox"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="watchHeading">Просмотр серии</h2><button id="watchClose">Закрыть</button></div><iframe id="watchFrame" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe><video id="watchVideo" controls playsinline style="display:none"></video></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+ const SUPABASE_URL = "https://hccteibfmbsegkhfokvl.supabase.co";
+ const SUPABASE_ANON_KEY = "sb_publishable_snxkbCWd3IHJ0c8HLNrsmw_v0HdFQwX";
+ const $ = id => document.getElementById(id);
+ const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ let db=null, currentUser=null, profile=null, episodes=[], shoots=[], editingEpisode=null, editingShoot=null, newsPosts=[], editingNewsId=null;
+ const isAdmin=()=>profile?.role==="admin";
+ const status=(id,msg)=>{ if($(id)) $(id).textContent=msg; };
+ const homepageDefaults={aboutEyebrow:"Кто мы",aboutTitle:"О студии",aboutCardTitle:"Новоселье Продакшен",aboutCardText:"Небольшая творческая студия, которая создаёт свои истории. Здесь будут публиковаться серии, трейлеры, постеры и новости проектов.",projectTitle:"Наш первый проект",projectText:"«Школьный День» — молодёжная история о друзьях, которые после уроков оказываются в загадочной версии своей школы. Чтобы вернуться домой, им нужно найти все части пароля.",newsEyebrow:"Будь в курсе",newsTitle:"Новости проекта",newsCardTitle:"Сайт открыт!",newsCardText:"Это первая версия сайта «Новоселье Продакшен». Следи за обновлениями — здесь появятся новости о съёмках, трейлеры и даты выхода серий."};
+ const homepageFields={aboutEyebrow:"homeAboutEyebrow",aboutTitle:"homeAboutTitle",aboutCardTitle:"homeAboutCardTitle",aboutCardText:"homeAboutCardText",projectTitle:"homeProjectTitle",projectText:"homeProjectText",newsEyebrow:"homeNewsEyebrow",newsTitle:"homeNewsTitle",newsCardTitle:"homeNewsCardTitle",newsCardText:"homeNewsCardText"};
+ function applyHomepageContent(c){
+   const about=document.querySelector('#about .section-head .eyebrow');
+   const aboutTitle=document.querySelector('#about .section-head h2');
+   const aboutCards=document.querySelectorAll('#about .about-card');
+   const news=document.querySelector('#news .section-head .eyebrow');
+   const newsTitle=document.querySelector('#news .section-head h2');
+   const newsCard=document.querySelector('#news .news-card');
+   if(about)about.textContent=c.aboutEyebrow;if(aboutTitle)aboutTitle.textContent=c.aboutTitle;
+   if(aboutCards[0]){aboutCards[0].querySelector('h3').textContent=c.aboutCardTitle;aboutCards[0].querySelector('p').textContent=c.aboutCardText;}
+   if(aboutCards[1]){aboutCards[1].querySelector('h3').textContent=c.projectTitle;aboutCards[1].querySelector('p').textContent=c.projectText;}
+   if(news)news.textContent=c.newsEyebrow;if(newsTitle)newsTitle.textContent=c.newsTitle;
+   if(newsCard){newsCard.querySelector('h3').textContent=c.newsCardTitle;newsCard.querySelector('p').textContent=c.newsCardText;}
+ }
+ function fillHomepageForm(c){Object.entries(homepageFields).forEach(([key,id])=>{if($(id))$(id).value=c[key]??"";});}
+ async function loadHomepageContent(){
+   if(!db)return;
+   const {data,error}=await db.from('site_settings').select('value').eq('key','homepage_content').maybeSingle();
+   let content={...homepageDefaults};
+   if(!error&&data?.value){try{content={...content,...JSON.parse(data.value)}}catch(e){console.warn('Некорректные настройки главной страницы',e)}}
+   applyHomepageContent(content);fillHomepageForm(content);
+   if(error)console.warn('Не удалось загрузить текст главной страницы:',error.message);
+ }
+ function openAdmin(){ $("adminOverlay").classList.add("open"); }
+ $("openAdminLink")?.addEventListener("click",openAdmin);
+ $("adminClose").onclick=()=>$("adminOverlay").classList.remove("open");
+ function showAuth(message){$("auth").hidden=false;$("app").hidden=true;$("logout").hidden=true;$("who").textContent="";if(message)status("authStatus",message)}
+ function showApp(){
+   $("auth").hidden=true;$("app").hidden=false;$("logout").hidden=false;
+   $("who").textContent=(profile?.display_name||profile?.username||"Участник")+" · "+(isAdmin()?"Администратор":"Участник");
+   document.querySelectorAll(".adminOnly").forEach(x=>x.hidden=!isAdmin());
+   document.querySelectorAll('#tab-episodes .adminGrid > .adminSection:first-child, #tab-shoots .adminGrid > .adminSection:first-child, #saveScript').forEach(x=>x.hidden=!isAdmin());
+   $("scriptText").readOnly=!isAdmin();
+   loadAll();
+ }
+ async function enter(user){
+   currentUser=user;
+   const {data,error}=await db.from("profiles").select("*").eq("id",user.id).single();
+   if(error||!data){await db.auth.signOut();currentUser=null;profile=null;showAuth("Профиль не найден. Обратитесь к администратору.");return}
+   profile=data;showApp();
+ }
+ async function init(){
+   if(!window.supabase){showAuth("Не удалось загрузить библиотеку Supabase.");return}
+   if(SUPABASE_URL.startsWith("ВСТАВЬТЕ")){showAuth("Сначала вставь URL и anon public key проекта Supabase в начале скрипта.");return}
+   db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   await Promise.all([loadPosterSetting(),loadHomepageContent(),loadNewsPosts(),loadEpisodes()]);
+   const {data:{session}}=await db.auth.getSession();
+   if(session) await enter(session.user);
+   db.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>{if(session&&!currentUser)enter(session.user);else if(!session){currentUser=null;profile=null;showAuth("Сессия завершена.");}},0)});
+ }
+ $("login").onclick=async()=>{
+   if(!db){status("authStatus","Сначала настрой Supabase.");return}
+   const email=$("email").value.trim(), password=$("password").value;
+   if(!email||!password){status("authStatus","Введи электронную почту и пароль.");return}
+   status("authStatus","Выполняется вход…");
+   const {data,error}=await db.auth.signInWithPassword({email,password});
+   if(error){status("authStatus","Не удалось войти. Проверь почту и пароль, а также наличие аккаунта в Supabase Auth.");return}
+   await enter(data.user);
+ };
+ $("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("login").click()});
+ $("logout").onclick=async()=>{if(db)await db.auth.signOut();currentUser=null;profile=null;showAuth("Вы вышли из аккаунта.")};
+ document.querySelectorAll(".tabBtn").forEach(b=>b.onclick=()=>{
+   document.querySelectorAll(".tabBtn").forEach(x=>x.classList.toggle("active",x===b));
+   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.id==="tab-"+b.dataset.tab));
+ });
+ function videoUrl(url){
+   try{const u=new URL(url),h=u.hostname.replace(/^www\./,"");let id="";
+    if(h==="youtu.be")id=u.pathname.slice(1);
+    if(h.endsWith("youtube.com")){if(u.pathname==="/watch")id=u.searchParams.get("v");else if(u.pathname.startsWith("/embed/")||u.pathname.startsWith("/shorts/"))id=u.pathname.split("/")[2]}
+    if(id)return{type:"frame",src:"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)};
+    if(h.endsWith("vimeo.com")){id=u.pathname.split("/").filter(Boolean).pop();if(/^\d+$/.test(id))return{type:"frame",src:"https://player.vimeo.com/video/"+id}}
+    if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(url))return{type:"video",src:url};
+    return{type:"frame",src:url};
+   }catch{return null}
+ }
+ function playEpisode(id){
+   const e=episodes.find(x=>x.id===id);if(!e)return;const v=videoUrl(e.video_url);if(!v){alert("Некорректная ссылка на видео.");return}
+   $("watchHeading").textContent=e.title;$("watchOverlay").classList.add("open");
+   $("watchFrame").style.display=v.type==="frame"?"block":"none";$("watchVideo").style.display=v.type==="video"?"block":"none";
+   if(v.type==="frame")$("watchFrame").src=v.src;else $("watchVideo").src=v.src;
+ }
+ $("watchClose").onclick=()=>{$("watchOverlay").classList.remove("open");$("watchFrame").src="";$("watchVideo").pause();$("watchVideo").src=""};
+ $("watchOverlay").addEventListener("click",e=>{if(e.target===$("watchOverlay"))$("watchClose").click()});
+ function renderEpisodes(){
+   $("episodeGrid").innerHTML=episodes.map(e=>`<article class="episode"><div class="thumb"><span class="epnum">${esc(e.episode_number||"СЕРИЯ")}</span><span class="symbol">▶</span></div><div class="epbody"><h3>${esc(e.title)}</h3><p>${esc(e.description||"")}</p><div class="epmeta"><span>${esc(e.season||"Школьный День")}</span><a class="play" href="#" data-play="${e.id}">Смотреть ▶</a></div></div></article>`).join("");
+   $("episodeNotice").textContent=episodes.length?"Новые серии публикуются по мере выхода.":"Новые серии появятся здесь. Следи за обновлениями!";
+   $("episodeGrid").querySelectorAll("[data-play]").forEach(a=>a.onclick=e=>{e.preventDefault();playEpisode(a.dataset.play)});
+   $("statEpisodes").textContent=episodes.length;
+ }
+ function renderEpisodeAdmin(){
+   const q=$("episodeSearch").value.trim().toLowerCase();
+   const found=episodes.filter(e=>(e.title+" "+(e.episode_number||"")).toLowerCase().includes(q));
+   $("adminEpisodeList").innerHTML=found.length?found.map(e=>`<div class="adminEntry"><div><b>${esc(e.title)}</b><br><small>${esc(e.episode_number||"Без номера")}</small></div><div class="adminActions"><button class="alt" data-edit="${e.id}">Изменить</button><button class="danger" data-delete="${e.id}">Удалить</button></div></div>`).join(""):'<p class="hint">Серий пока нет.</p>';
+   $("adminEpisodeList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editEpisode(b.dataset.edit));
+   $("adminEpisodeList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteEpisode(b.dataset.delete));
+ }
+ async function loadEpisodes(){
+   const {data,error}=await db.from("episodes").select("*").order("created_at",{ascending:false});
+   if(error){$("episodeNotice").textContent="Не удалось загрузить серии: "+error.message;return}
+   episodes=data||[];renderEpisodes();renderEpisodeAdmin();
+ }
+ function clearEpisode(){editingEpisode=null;$("epTitle").value=$("epNumber").value=$("epDescription").value=$("epUrl").value="";$("episodeFormTitle").textContent="＋ Добавить серию";$("saveEpisode").textContent="Опубликовать";$("cancelEpisode").hidden=true}
+ function editEpisode(id){const e=episodes.find(x=>x.id===id);if(!e)return;editingEpisode=id;$("epTitle").value=e.title;$("epNumber").value=e.episode_number||"";$("epDescription").value=e.description||"";$("epUrl").value=e.video_url||"";$("episodeFormTitle").textContent="✎ Изменить серию";$("saveEpisode").textContent="Сохранить";$("cancelEpisode").hidden=false}
+ async function deleteEpisode(id){if(!isAdmin()||!confirm("Удалить серию?"))return;const {error}=await db.from("episodes").delete().eq("id",id);if(error)alert(error.message);else loadEpisodes()}
+ $("saveEpisode").onclick=async()=>{
+   if(!isAdmin())return;
+   const title=$("epTitle").value.trim(),url=$("epUrl").value.trim();
+   if(!title||!url||!videoUrl(url)){alert("Укажи название и корректную ссылку на видео.");return}
+   const item={title,episode_number:$("epNumber").value.trim(),description:$("epDescription").value.trim(),video_url:url,season:"Школьный День",created_by:currentUser.id};
+   const q=editingEpisode?db.from("episodes").update(item).eq("id",editingEpisode):db.from("episodes").insert(item);
+   const {error}=await q;if(error)alert(error.message);else{clearEpisode();loadEpisodes()}
+ };
+ $("cancelEpisode").onclick=clearEpisode;$("episodeSearch").oninput=renderEpisodeAdmin;
+ async function loadShoots(){
+   const {data,error}=await db.from("shoots").select("*").order("starts_at",{ascending:true});
+   if(error){$("shootList").textContent=error.message;return}
+   shoots=data||[];$("statShoots").textContent=shoots.length;
+   $("shootList").innerHTML=shoots.length?shoots.map(s=>`<div class="dataEntry"><div><b>${esc(s.title)}</b><p class="hint">🗓 ${s.starts_at?new Date(s.starts_at).toLocaleString("ru-RU"):"Дата уточняется"}<br>📍 ${esc(s.place||"Место уточняется")}<br>👥 ${esc(s.people||"")}</p><small>${esc(s.notes||"")}</small></div>${isAdmin()?`<div class="adminActions"><button class="alt" data-edit-shoot="${s.id}">Изменить</button><button class="danger" data-del-shoot="${s.id}">Удалить</button></div>`:""}</div>`).join(""):'<p class="hint">Съёмки пока не запланированы.</p>';
+   $("shootList").querySelectorAll("[data-edit-shoot]").forEach(b=>b.onclick=()=>editShoot(b.dataset.editShoot));
+   $("shootList").querySelectorAll("[data-del-shoot]").forEach(b=>b.onclick=()=>deleteShoot(b.dataset.delShoot));
+ }
+ function clearShoot(){editingShoot=null;$("shootTitle").value=$("shootDate").value=$("shootPlace").value=$("shootPeople").value=$("shootNotes").value="";$("shootFormTitle").textContent="＋ Добавить съёмку"}
+ function editShoot(id){const s=shoots.find(x=>x.id===id);if(!s)return;editingShoot=id;$("shootTitle").value=s.title;$("shootDate").value=s.starts_at?new Date(s.starts_at).toISOString().slice(0,16):"";$("shootPlace").value=s.place||"";$("shootPeople").value=s.people||"";$("shootNotes").value=s.notes||"";$("shootFormTitle").textContent="✎ Изменить съёмку"}
+ async function deleteShoot(id){if(!isAdmin()||!confirm("Удалить съёмку?"))return;const {error}=await db.from("shoots").delete().eq("id",id);if(error)alert(error.message);else loadShoots()}
+ $("saveShoot").onclick=async()=>{if(!isAdmin())return;const title=$("shootTitle").value.trim();if(!title){alert("Укажи название съёмки.");return}
+   const item={title,starts_at:$("shootDate").value?new Date($("shootDate").value).toISOString():null,place:$("shootPlace").value,people:$("shootPeople").value,notes:$("shootNotes").value,created_by:currentUser.id};
+   const q=editingShoot?db.from("shoots").update(item).eq("id",editingShoot):db.from("shoots").insert(item);
+   const {error}=await q;if(error)alert(error.message);else{clearShoot();loadShoots()}
+ };
+ $("cancelShoot").onclick=clearShoot;
+ async function loadScript(){const {data,error}=await db.from("project_script").select("*").eq("id",1).maybeSingle();if(error){$("scriptText").placeholder=error.message;return}$("scriptText").value=data?.body||""}
+ $("saveScript").onclick=async()=>{if(!isAdmin())return;const {error}=await db.from("project_script").upsert({id:1,body:$("scriptText").value,updated_by:currentUser.id,updated_at:new Date().toISOString()});if(error)alert(error.message);else alert("Сценарий сохранён.")};
+ async function loadUsers(){if(!isAdmin())return;const {data,error}=await db.from("profiles").select("id,username,display_name,role,email,created_at").order("created_at");if(error){$("userList").textContent=error.message;return}
+   $("statUsers").textContent=(data||[]).length;
+   $("userList").innerHTML=(data||[]).map(u=>`<div class="dataEntry"><div><b>${esc(u.display_name||"Без имени")}</b><br><small>Логин: ${esc(u.username||"не назначен")} · ${esc(u.email||"")}</small></div><div class="adminActions"><select data-role="${u.id}"><option value="member" ${u.role==="member"?"selected":""}>Участник</option><option value="admin" ${u.role==="admin"?"selected":""}>Администратор</option></select><button class="alt" data-role-save="${u.id}">Сохранить роль</button></div></div>`).join("");
+   $("userList").querySelectorAll("[data-role-save]").forEach(b=>b.onclick=async()=>{const id=b.dataset.roleSave,role=$("userList").querySelector(`[data-role="${id}"]`).value;const {error}=await db.from("profiles").update({role}).eq("id",id);if(error)alert(error.message);else{if(id===currentUser.id){profile.role=role;showApp()}loadUsers()}});
+ }
+ async function loadPosterSetting(){
+   if(!db)return;
+   const {data,error}=await db.from("site_settings").select("value").eq("key","main_poster_url").maybeSingle();
+   if(error){console.warn("Не удалось загрузить постер:",error.message);if($("posterStatus"))status("posterStatus","Не удалось загрузить постер из Supabase: "+error.message);return}
+   if(data?.value){
+     const img=$("posterAdminTrigger").querySelector("img");
+     img.src=data.value;
+     $("posterPreview").src=data.value;
+   }else{
+     $("posterPreview").src=$("posterAdminTrigger").querySelector("img").src;
+   }
+ }
+ $("uploadPoster").onclick=async()=>{
+   if(!isAdmin()){status("posterStatus","Недостаточно прав.");return}
+   const file=$("posterFile").files?.[0];
+   if(!file){status("posterStatus","Сначала выбери изображение.");return}
+   if(!["image/jpeg","image/png","image/webp"].includes(file.type)){status("posterStatus","Поддерживаются JPG, PNG и WebP.");return}
+   if(file.size>8*1024*1024){status("posterStatus","Файл должен быть не больше 8 МБ.");return}
+   status("posterStatus","Загружаю изображение…");
+   const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+   const path=`main-poster-${Date.now()}.${ext}`;
+   const {error:uploadError}=await db.storage.from("site-assets").upload(path,file,{upsert:true,contentType:file.type,cacheControl:"3600"});
+   if(uploadError){status("posterStatus","Ошибка загрузки: "+uploadError.message);return}
+   const {data:{publicUrl}}=db.storage.from("site-assets").getPublicUrl(path);
+   const {error:saveError}=await db.from("site_settings").upsert({key:"main_poster_url",value:publicUrl,updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:"key"});
+   if(saveError){status("posterStatus","Файл загружен, но адрес не сохранён: "+saveError.message);return}
+   $("posterAdminTrigger").querySelector("img").src=publicUrl;
+   $("posterPreview").src=publicUrl;
+   $("posterFile").value="";
+   status("posterStatus","Постер успешно опубликован на главной странице.");
+ };
+ $("posterFile").onchange=()=>{
+   const f=$("posterFile").files?.[0];if(f)$("posterPreview").src=URL.createObjectURL(f);
+ };
+ $("saveHomepageContent").onclick=async()=>{
+   if(!isAdmin()){status('homepageStatus','Недостаточно прав.');return}
+   const content={};Object.entries(homepageFields).forEach(([key,id])=>content[key]=$(id).value.trim());
+   status('homepageStatus','Сохраняю изменения…');
+   const {error}=await db.from('site_settings').upsert({key:'homepage_content',value:JSON.stringify(content),updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:'key'});
+   if(error){status('homepageStatus','Не удалось сохранить: '+error.message);return}
+   applyHomepageContent(content);status('homepageStatus','Изменения сохранены и опубликованы на главной странице.');
+ };
+ function renderNewsPosts(){
+   const host=$("newsList");
+   if(!host)return;
+   host.innerHTML=newsPosts.length?newsPosts.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(n=>`<article class="news-card"><div class="news-icon">✦</div><div><h3>${esc(n.title)}</h3><p>${esc(n.text).replace(/\n/g,"<br>")}</p>${n.date?`<small class="muted">${esc(new Date(n.date+"T00:00:00").toLocaleDateString("ru-RU"))}</small>`:""}</div></article>`).join(""):'<p class="muted">Пока новостей нет. Загляни сюда позже!</p>';
+ }
+ function renderAdminNews(){
+   const host=$("adminNewsList");if(!host)return;
+   host.innerHTML=newsPosts.length?newsPosts.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(n=>`<div class="dataEntry"><div><b>${esc(n.title)}</b><p class="hint">${esc(n.date||"Без даты")}</p><small>${esc(n.text)}</small></div><div class="adminActions"><button class="alt" data-news-edit="${esc(n.id)}">Изменить</button><button class="danger" data-news-delete="${esc(n.id)}">Удалить</button></div></div>`).join(""):'<p class="hint">Новостей пока нет.</p>';
+   host.querySelectorAll("[data-news-edit]").forEach(b=>b.onclick=()=>editNewsPost(b.dataset.newsEdit));
+   host.querySelectorAll("[data-news-delete]").forEach(b=>b.onclick=()=>deleteNewsPost(b.dataset.newsDelete));
+ }
+ async function loadNewsPosts(){
+   const {data,error}=await db.from("site_settings").select("value").eq("key","news_posts").maybeSingle();
+   if(error){console.warn("Не удалось загрузить новости:",error.message);return}
+   if(data?.value){try{newsPosts=Array.isArray(data.value)?data.value:JSON.parse(data.value)}catch(e){newsPosts=[]}}
+   else newsPosts=[{id:"welcome",title:homepageDefaults.newsCardTitle,text:homepageDefaults.newsCardText,date:""}];
+   if(!Array.isArray(newsPosts))newsPosts=[];
+   renderNewsPosts();renderAdminNews();
+ }
+ function clearNewsForm(){editingNewsId=null;$("newsPostTitle").value="";$("newsPostText").value="";$("newsPostDate").value=new Date().toISOString().slice(0,10);$("newsFormTitle").textContent="＋ Добавить новость";$("saveNewsPost").textContent="Опубликовать новость";$("cancelNewsEdit").hidden=true}
+ function editNewsPost(id){const n=newsPosts.find(x=>x.id===id);if(!n)return;editingNewsId=id;$("newsPostTitle").value=n.title||"";$("newsPostText").value=n.text||"";$("newsPostDate").value=n.date||"";$("newsFormTitle").textContent="✎ Изменить новость";$("saveNewsPost").textContent="Сохранить изменения";$("cancelNewsEdit").hidden=false}
+ async function persistNewsPosts(){
+   const {error}=await db.from("site_settings").upsert({key:"news_posts",value:JSON.stringify(newsPosts),updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:"key"});
+   if(error){status("newsAdminStatus","Не удалось сохранить: "+error.message);return false}
+   renderNewsPosts();renderAdminNews();status("newsAdminStatus","Новости сохранены и опубликованы на сайте.");return true;
+ }
+ $("saveNewsPost").onclick=async()=>{
+   if(!isAdmin()){status("newsAdminStatus","Недостаточно прав.");return}
+   const title=$("newsPostTitle").value.trim(),textValue=$("newsPostText").value.trim();
+   if(!title||!textValue){status("newsAdminStatus","Заполни заголовок и текст новости.");return}
+   const item={id:editingNewsId||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())),title,text:textValue,date:$("newsPostDate").value||""};
+   if(editingNewsId)newsPosts=newsPosts.map(n=>n.id===editingNewsId?item:n);else newsPosts.unshift(item);
+   if(await persistNewsPosts())clearNewsForm();
+ };
+ $("cancelNewsEdit").onclick=clearNewsForm;
+ async function deleteNewsPost(id){if(!isAdmin()||!confirm("Удалить эту новость?"))return;newsPosts=newsPosts.filter(n=>n.id!==id);await persistNewsPosts();if(editingNewsId===id)clearNewsForm()}
+ async function loadAll(){await Promise.all([loadEpisodes(),loadShoots(),loadScript(),loadHomepageContent(),loadNewsPosts(),isAdmin()?loadUsers():Promise.resolve(),isAdmin()?loadPosterSetting():Promise.resolve()])}
+ init();
+})();
+</script>
+
+</body></html>
