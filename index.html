@@ -69,9 +69,42 @@ body{background:#fff!important;color:#17232d!important}
   }
 }
 
+
+/* Тёмная тема с переключателем */
+.theme-toggle{border:1px solid #cfe0e8;background:#fff;color:#17334b;border-radius:999px;padding:8px 11px;cursor:pointer;font-size:15px}
+body.dark-theme{--bg:#07131a;--panel:#10242a;--muted:#aab8c5;background:radial-gradient(ellipse at 75% -10%,#153653 0,transparent 42%),#07131a!important;color:#eef6fb!important;color-scheme:dark}
+body.dark-theme .nav{border-color:#ffffff20}body.dark-theme .navlinks{color:#c4d2df}body.dark-theme .navlinks a{color:#c4d2df}body.dark-theme .brand,body.dark-theme .hero h1,body.dark-theme .section-head h2{color:#f0f7fb}
+body.dark-theme .lead,body.dark-theme .muted,body.dark-theme .notice{color:#b4c3d0!important}
+body.dark-theme .episode,body.dark-theme .about-card,body.dark-theme .news-card,body.dark-theme .actor-card{background:#10232e;border-color:#294354;color:#edf6fb}
+body.dark-theme .epbody h3,body.dark-theme .about-card h3,body.dark-theme .news-card h3,body.dark-theme .actor-body h3{color:#f0f7fb}
+body.dark-theme .epbody p,body.dark-theme .about-card p,body.dark-theme .news-card p,body.dark-theme .actor-body p{color:#b6c6d2}
+body.dark-theme .thumb,body.dark-theme .actor-photo{background:linear-gradient(135deg,#153b4c,#10243a)}body.dark-theme .epnum{background:#0b1c28;color:#eaf5fb;border-color:#355366}
+body.dark-theme .footer{border-color:#ffffff20;color:#9eb0bd}body.dark-theme .poster{border-color:#34566b;box-shadow:0 25px 80px #0009}
+body.dark-theme .theme-toggle{background:#102a38;color:#eaf6ff;border-color:#42647a}
+body.dark-theme .adminBox{background:#0d202b;color:#eaf4fa;border-color:#294657}body.dark-theme .adminTop{border-color:#294657}body.dark-theme .adminTop h2,body.dark-theme .adminSection h3,body.dark-theme .adminPanel h3{color:#eff7fb}
+body.dark-theme .adminPanel,body.dark-theme .adminSection{background:#122b38;color:#eaf4fa;border-color:#294657}body.dark-theme .adminBox label{color:#c5d5df}
+body.dark-theme .adminBox input,body.dark-theme .adminBox textarea,body.dark-theme .adminBox select{background:#091923;color:#edf6fb;border-color:#365366}
+body.dark-theme .adminEntry,body.dark-theme .dataEntry,body.dark-theme .watchBox{background:#102633;color:#eaf4fa;border-color:#345365}body.dark-theme .adminEntry small,body.dark-theme .dataEntry small,body.dark-theme .hint{color:#a8bbc8}
+body.dark-theme .tabBtn{background:#193644;color:#d4e4ed}body.dark-theme #app>.tabs{background:#0c202b;border-color:#294657}body.dark-theme #app>.tabs .tabBtn{color:#c5d7e2}body.dark-theme #app>.tabs .tabBtn.active{background:#164b4a;color:#a8f0d4;border-color:#287c70}
+body.dark-theme .stat{background:linear-gradient(135deg,#123b37,#15344a);border-color:#315465}body.dark-theme .stat b{color:#9ce8d1}body.dark-theme .stat span{color:#b4c6d1}
+.permission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.permission-grid label{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #dce8f1;border-radius:10px;margin:0!important}.permission-grid input{width:auto!important}
+body.dark-theme .permission-grid label{border-color:#365366}
+.poster{background-size:cover}.poster #posterAdminTrigger img{object-fit:cover}
+#posterAdminTrigger img{object-fit:cover!important;width:100%;height:100%;max-height:none;position:absolute;inset:0;border-radius:inherit}
+@media(max-width:480px){.permission-grid{grid-template-columns:1fr}.theme-toggle{align-self:flex-start}}
+
+</style>
+<style>
+
+/* Постер заполняет всю область без пустых полос по краям */
+#posterAdminTrigger{height:450px;min-height:0;padding:0}
+#posterAdminTrigger img{width:100%;height:100%;max-height:none;object-fit:cover!important;border-radius:inherit}
+@media(max-width:760px){#posterAdminTrigger{height:320px}}
+@media(max-width:480px){#posterAdminTrigger{height:270px}}
+
 </style>
 </head><body>
-<header class="wrap nav"><a class="brand" id="secretBrand" href="#top">НОВОСЕЛЬЕ <span>ПРОДАКШЕН</span></a><nav class="navlinks"><a href="#episodes">Серии</a><a href="#about">О студии</a><a href="#actors">Наши актёры</a><a href="#news">Новости</a><a href="#admin" id="openAdminLink">Кабинет команды</a></nav></header>
+<header class="wrap nav"><a class="brand" id="secretBrand" href="#top">НОВОСЕЛЬЕ <span>ПРОДАКШЕН</span></a><nav class="navlinks"><a href="#episodes">Серии</a><a href="#about">О студии</a><a href="#actors">Наши актёры</a><a href="#news">Новости</a><a href="#admin" id="openAdminLink">Кабинет команды</a><button type="button" id="themeToggle" class="theme-toggle" aria-label="Переключить тему">🌙</button></nav></header>
 <div class="wrap" id="socialLinks" aria-label="Социальные сети компании"></div>
 <style>
 #socialLinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:-12px;margin-bottom:18px;min-height:0}
@@ -176,7 +209,7 @@ a{color:inherit;text-decoration:none}
 .poster{min-height:450px;width:100%;border-radius:28px;position:relative;overflow:hidden;border:1px solid #d8e8f1;background:linear-gradient(145deg,#dff5ed,#dcecff 58%,#f4fbff);box-shadow:0 28px 65px #1c5b7c1c;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;cursor:pointer;transition:transform .25s,box-shadow .25s}
 .poster:hover{transform:translateY(-5px) rotate(.3deg);box-shadow:0 34px 75px #1c5b7c2a}
 .poster:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 15%,#fff9,transparent 28%),linear-gradient(135deg,#12b98115,#1677e815);pointer-events:none}
-#posterAdminTrigger img{position:relative;z-index:1;width:100%;height:100%;max-height:510px;object-fit:contain;display:block;border-radius:18px}
+#posterAdminTrigger img{position:relative;z-index:1;width:100%;height:100%;max-height:510px;object-fit:cover;display:block;border-radius:18px}
 section{padding:62px 0}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}
 .section-head h2{font-size:clamp(27px,4vw,38px);margin:10px 0 0;letter-spacing:-.045em;color:#142d46}
@@ -368,6 +401,7 @@ section{padding:62px 0}
     <button class="tabBtn adminOnly" data-tab="actors" hidden>🎭 Наши актёры</button>
     <button class="tabBtn adminOnly" data-tab="poster" hidden>🖼 Постер</button>
     <button class="tabBtn adminOnly" data-tab="users" hidden>👥 Пользователи</button>
+    <button class="tabBtn adminOnly" data-tab="roles" hidden>🛡️ Роли и права</button>
    </div>
    <section id="tab-episodes" class="tab active">
     <div class="adminSection" id="showManager">
@@ -404,7 +438,7 @@ section{padding:62px 0}
     </div>
    </section>
    <section id="tab-script" class="tab">
-    <div class="adminPanel"><h3>Сценарии серий</h3><p class="hint">У каждой серии свой отдельный сценарий: выбери серию из списка, напиши или отредактируй её сценарий и сохрани. Например, серия 1 — сценарий 1, серия 2 — сценарий 2.</p><label for="scriptEpisodeSelect">Серия</label><select id="scriptEpisodeSelect"><option value="">Сначала добавь серию</option></select><textarea id="scriptText" style="min-height:360px" placeholder="Сцена 1&#10;Персонаж: реплика..."></textarea><div class="adminActions"><button id="saveScript">Сохранить сценарий серии</button></div><p class="hint" id="scriptStatus" aria-live="polite"></p></div>
+    <div class="adminPanel"><h3>Сценарии серий</h3><p class="hint">У каждой серии свой отдельный сценарий: выбери серию из списка, напиши или отредактируй её сценарий и сохрани. Например, серия 1 — сценарий 1, серия 2 — сценарий 2.</p><label for="scriptEpisodeSelect">Выбрать серию</label><select id="scriptEpisodeSelect"><option value="">Сначала добавь серию</option></select><label for="scriptEpisodeNumber">Номер / обозначение серии</label><input id="scriptEpisodeNumber" placeholder="Например: 1 серия или 1 сезон · 2 серия"><textarea id="scriptText" style="min-height:360px" placeholder="Сцена 1&#10;Персонаж: реплика..."></textarea><div class="adminActions"><button id="saveScript">Сохранить сценарий серии</button></div><p class="hint" id="scriptStatus" aria-live="polite"></p></div>
    </section>
    <section id="tab-homepage" class="tab">
     <div class="adminPanel">
@@ -491,7 +525,18 @@ section{padding:62px 0}
     </div>
    </section>
    <section id="tab-users" class="tab">
-    <div class="adminPanel"><h3>Пользователи команды</h3><p class="hint">Здесь отображаются созданные аккаунты. Создание аккаунта выполняется в Supabase Auth; здесь назначаются логин, имя и роль.</p><div id="userList"></div></div>
+    <div class="adminPanel"><h3>＋ Создать пользователя</h3><p class="hint">Аккаунт создаётся безопасно через серверную Supabase Edge Function.</p>
+     <div class="adminGrid"><div><label for="newUserEmail">Электронная почта</label><input id="newUserEmail" type="email" placeholder="user@example.com"></div><div><label for="newUserPassword">Временный пароль</label><input id="newUserPassword" type="password" minlength="8" placeholder="Не менее 8 символов"></div><div><label for="newUserName">Отображаемое имя</label><input id="newUserName" placeholder="Имя участника"></div><div><label for="newUserLogin">Логин</label><input id="newUserLogin" placeholder="username"></div><div><label for="newUserRole">Роль</label><select id="newUserRole"></select></div></div>
+     <div class="adminActions"><button id="createUserBtn">Создать пользователя</button></div><p id="createUserStatus" class="hint" aria-live="polite"></p>
+    </div>
+    <div class="adminPanel"><h3>Пользователи команды</h3><p class="hint">Назначай каждому участнику одну из созданных ролей.</p><div id="userList"></div></div>
+   </section>
+   <section id="tab-roles" class="tab">
+    <div class="adminPanel"><h3>＋ Создать роль</h3><label for="roleName">Название роли</label><input id="roleName" placeholder="Например: Сценарист"><p class="hint">Выбери, какие разделы участник сможет изменять.</p>
+     <div class="permission-grid">
+      <label><input type="checkbox" value="episodes" class="rolePermission"> Серии</label><label><input type="checkbox" value="shoots" class="rolePermission"> Съёмки</label><label><input type="checkbox" value="script" class="rolePermission"> Сценарии</label><label><input type="checkbox" value="homepage" class="rolePermission"> Главная страница</label><label><input type="checkbox" value="news" class="rolePermission"> Новости</label><label><input type="checkbox" value="actors" class="rolePermission"> Актёры</label><label><input type="checkbox" value="poster" class="rolePermission"> Постер</label><label><input type="checkbox" value="users" class="rolePermission"> Пользователи</label></div>
+     <div class="adminActions"><button id="saveRoleBtn">Сохранить роль</button><button class="alt" id="cancelRoleEdit" hidden>Отмена</button></div><p id="rolesStatus" class="hint" aria-live="polite"></p><div id="rolesList"></div>
+    </div>
    </section>
   </section>
  </div>
@@ -504,8 +549,10 @@ section{padding:62px 0}
  const SUPABASE_ANON_KEY = "sb_publishable_snxkbCWd3IHJ0c8HLNrsmw_v0HdFQwX";
  const $ = id => document.getElementById(id);
  const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- let db=null, currentUser=null, profile=null, episodes=[], shows=[], shoots=[], editingEpisode=null, editingShoot=null, newsPosts=[], editingNewsId=null, homepageBlocks=[], editingHomeBlockId=null, actors=[], editingActorId=null, socialLinks=[], editingSocialId=null;
+ let db=null, currentUser=null, profile=null, episodes=[], shows=[], shoots=[], editingEpisode=null, editingShoot=null, newsPosts=[], editingNewsId=null, homepageBlocks=[], editingHomeBlockId=null, actors=[], editingActorId=null, socialLinks=[], editingSocialId=null, teamRoles=[{name:"Участник",permissions:["shoots","script"]}],editingRoleName=null;
  const isAdmin=()=>profile?.role==="admin";
+ const rolePermissions=()=>{if(isAdmin())return ["episodes","shoots","script","homepage","news","actors","poster","users"];const roleName=profile?.role==="member"?"Участник":profile?.role;const r=teamRoles.find(x=>x.name===roleName);return Array.isArray(r?.permissions)?r.permissions:[]};
+ const can=section=>isAdmin()||rolePermissions().includes(section);
  const status=(id,msg)=>{ if($(id)) $(id).textContent=msg; };
  const homepageDefaults={aboutEyebrow:"Кто мы",aboutTitle:"О студии",aboutCardTitle:"Новоселье Продакшен",aboutCardText:"Небольшая творческая студия, которая создаёт свои истории. Здесь будут публиковаться серии, трейлеры, постеры и новости проектов.",projectTitle:"Наш первый проект",projectText:"«Школьный День» — молодёжная история о друзьях, которые после уроков оказываются в загадочной версии своей школы. Чтобы вернуться домой, им нужно найти все части пароля.",newsEyebrow:"Будь в курсе",newsTitle:"Новости проекта",newsCardTitle:"Сайт открыт!",newsCardText:"Это первая версия сайта «Новоселье Продакшен». Следи за обновлениями — здесь появятся новости о съёмках, трейлеры и даты выхода серий."};
  const homepageFields={aboutEyebrow:"homeAboutEyebrow",aboutTitle:"homeAboutTitle",aboutCardTitle:"homeAboutCardTitle",aboutCardText:"homeAboutCardText",projectTitle:"homeProjectTitle",projectText:"homeProjectText",newsEyebrow:"homeNewsEyebrow",newsTitle:"homeNewsTitle",newsCardTitle:"homeNewsCardTitle",newsCardText:"homeNewsCardText"};
@@ -531,6 +578,8 @@ section{padding:62px 0}
    applyHomepageContent(content);fillHomepageForm(content);
    if(error)console.warn('Не удалось загрузить текст главной страницы:',error.message);
  }
+ const savedTheme=localStorage.getItem("np-theme");if(savedTheme==="dark")document.body.classList.add("dark-theme");
+ $("themeToggle").onclick=()=>{document.body.classList.toggle("dark-theme");const dark=document.body.classList.contains("dark-theme");localStorage.setItem("np-theme",dark?"dark":"light");$("themeToggle").textContent=dark?"☀️":"🌙"};
  function openAdmin(){ $("adminOverlay").classList.add("open"); }
  $("openAdminLink")?.addEventListener("click",openAdmin);
  $("adminClose").onclick=()=>$("adminOverlay").classList.remove("open");
@@ -539,8 +588,11 @@ section{padding:62px 0}
    $("auth").hidden=true;$("app").hidden=false;$("logout").hidden=false;
    $("who").textContent=(profile?.display_name||profile?.username||"Участник")+" · "+(isAdmin()?"Администратор":"Участник");
    document.querySelectorAll(".adminOnly").forEach(x=>x.hidden=!isAdmin());
-   document.querySelectorAll('#tab-episodes .adminGrid > .adminSection:first-child, #tab-shoots .adminGrid > .adminSection:first-child, #saveScript, #showManager').forEach(x=>x.hidden=!isAdmin());
-   $("scriptText").readOnly=!isAdmin();
+   document.querySelectorAll(".tabBtn[data-tab]").forEach(b=>{const key=b.dataset.tab;if(["users","roles"].includes(key)){b.hidden=!isAdmin();return}b.hidden=!can(key)});
+   document.querySelectorAll('#tab-episodes .adminGrid > .adminSection:first-child, #showManager').forEach(x=>x.hidden=!can("episodes"));
+   document.querySelectorAll('#tab-shoots .adminGrid > .adminSection:first-child').forEach(x=>x.hidden=!can("shoots"));
+   $("scriptText").readOnly=!can("script");$("saveScript").hidden=!can("script");
+   if($("themeToggle"))$("themeToggle").textContent=document.body.classList.contains("dark-theme")?"☀️":"🌙";
    loadAll();
  }
  async function enter(user){
@@ -624,7 +676,7 @@ section{padding:62px 0}
    renderShows();renderEpisodes();status("showAdminStatus","Список сериалов сохранён.");return true;
  }
  $("addShow").onclick=async()=>{
-   if(!isAdmin())return;
+   if(!can("episodes"))return;
    const name=$("newShowTitle").value.trim();
    if(!name){status("showAdminStatus","Введи название сериала.");return}
    if(shows.some(s=>s.name.toLowerCase()===name.toLowerCase())){status("showAdminStatus","Такой сериал уже есть.");return}
@@ -632,7 +684,7 @@ section{padding:62px 0}
    if(await saveShows())$("newShowTitle").value="";
  };
  async function deleteShow(id){
-   if(!isAdmin())return;
+   if(!can("episodes"))return;
    const show=shows.find(s=>s.id===id);if(!show)return;
    const count=episodes.filter(e=>(e.season||"Школьный День")===show.name).length;
    const message=count?`Удалить сериал «${show.name}» и все его серии (${count})? Это действие нельзя отменить.`:`Удалить сериал «${show.name}»?`;
@@ -655,9 +707,9 @@ section{padding:62px 0}
  }
  function clearEpisode(){editingEpisode=null;$("epTitle").value=$("epNumber").value=$("epDescription").value=$("epUrl").value="";$("episodeFormTitle").textContent="＋ Добавить серию";$("saveEpisode").textContent="Опубликовать";$("cancelEpisode").hidden=true}
  function editEpisode(id){const e=episodes.find(x=>x.id===id);if(!e)return;editingEpisode=id;$("epShow").value=e.season||"Школьный День";$("epTitle").value=e.title;$("epNumber").value=e.episode_number||"";$("epDescription").value=e.description||"";$("epUrl").value=e.video_url||"";$("episodeFormTitle").textContent="✎ Изменить серию";$("saveEpisode").textContent="Сохранить";$("cancelEpisode").hidden=false}
- async function deleteEpisode(id){if(!isAdmin()||!confirm("Удалить серию?"))return;const {error}=await db.from("episodes").delete().eq("id",id);if(error)alert(error.message);else loadEpisodes()}
+ async function deleteEpisode(id){if(!can("episodes")||!confirm("Удалить серию?"))return;const {error}=await db.from("episodes").delete().eq("id",id);if(error)alert(error.message);else loadEpisodes()}
  $("saveEpisode").onclick=async()=>{
-   if(!isAdmin())return;
+   if(!can("episodes"))return;
    const title=$("epTitle").value.trim(),url=$("epUrl").value.trim();
    if(!title||!url||!videoUrl(url)){alert("Укажи название и корректную ссылку на видео.");return}
    const item={title,episode_number:$("epNumber").value.trim(),description:$("epDescription").value.trim(),video_url:url,season:$("epShow").value,created_by:currentUser.id};
@@ -669,14 +721,14 @@ section{padding:62px 0}
    const {data,error}=await db.from("shoots").select("*").order("starts_at",{ascending:true});
    if(error){$("shootList").textContent=error.message;return}
    shoots=data||[];$("statShoots").textContent=shoots.length;
-   $("shootList").innerHTML=shoots.length?shoots.map(s=>`<div class="dataEntry"><div><b>${esc(s.title)}</b><p class="hint">🗓 ${s.starts_at?new Date(s.starts_at).toLocaleString("ru-RU"):"Дата уточняется"}<br>📍 ${esc(s.place||"Место уточняется")}<br>👥 ${esc(s.people||"")}</p><small>${esc(s.notes||"")}</small></div>${isAdmin()?`<div class="adminActions"><button class="alt" data-edit-shoot="${s.id}">Изменить</button><button class="danger" data-del-shoot="${s.id}">Удалить</button></div>`:""}</div>`).join(""):'<p class="hint">Съёмки пока не запланированы.</p>';
+   $("shootList").innerHTML=shoots.length?shoots.map(s=>`<div class="dataEntry"><div><b>${esc(s.title)}</b><p class="hint">🗓 ${s.starts_at?new Date(s.starts_at).toLocaleString("ru-RU"):"Дата уточняется"}<br>📍 ${esc(s.place||"Место уточняется")}<br>👥 ${esc(s.people||"")}</p><small>${esc(s.notes||"")}</small></div>${can("shoots")?`<div class="adminActions"><button class="alt" data-edit-shoot="${s.id}">Изменить</button><button class="danger" data-del-shoot="${s.id}">Удалить</button></div>`:""}</div>`).join(""):'<p class="hint">Съёмки пока не запланированы.</p>';
    $("shootList").querySelectorAll("[data-edit-shoot]").forEach(b=>b.onclick=()=>editShoot(b.dataset.editShoot));
    $("shootList").querySelectorAll("[data-del-shoot]").forEach(b=>b.onclick=()=>deleteShoot(b.dataset.delShoot));
  }
  function clearShoot(){editingShoot=null;$("shootTitle").value=$("shootDate").value=$("shootPlace").value=$("shootPeople").value=$("shootNotes").value="";$("shootFormTitle").textContent="＋ Добавить съёмку"}
  function editShoot(id){const s=shoots.find(x=>x.id===id);if(!s)return;editingShoot=id;$("shootTitle").value=s.title;$("shootDate").value=s.starts_at?new Date(s.starts_at).toISOString().slice(0,16):"";$("shootPlace").value=s.place||"";$("shootPeople").value=s.people||"";$("shootNotes").value=s.notes||"";$("shootFormTitle").textContent="✎ Изменить съёмку"}
- async function deleteShoot(id){if(!isAdmin()||!confirm("Удалить съёмку?"))return;const {error}=await db.from("shoots").delete().eq("id",id);if(error)alert(error.message);else loadShoots()}
- $("saveShoot").onclick=async()=>{if(!isAdmin())return;const title=$("shootTitle").value.trim();if(!title){alert("Укажи название съёмки.");return}
+ async function deleteShoot(id){if(!can("shoots")||!confirm("Удалить съёмку?"))return;const {error}=await db.from("shoots").delete().eq("id",id);if(error)alert(error.message);else loadShoots()}
+ $("saveShoot").onclick=async()=>{if(!can("shoots"))return;const title=$("shootTitle").value.trim();if(!title){alert("Укажи название съёмки.");return}
    const item={title,starts_at:$("shootDate").value?new Date($("shootDate").value).toISOString():null,place:$("shootPlace").value,people:$("shootPeople").value,notes:$("shootNotes").value,created_by:currentUser.id};
    const q=editingShoot?db.from("shoots").update(item).eq("id",editingShoot):db.from("shoots").insert(item);
    const {error}=await q;if(error)alert(error.message);else{clearShoot();loadShoots()}
@@ -701,26 +753,47 @@ section{padding:62px 0}
  function showSelectedScript(){
    const selected=$("scriptEpisodeSelect").value;
    $("scriptText").value=selected==="__legacy"?legacyScript:(selected?(episodeScripts[selected]||""):"");
+   const selectedEpisode=episodes.find(e=>e.id===selected);$("scriptEpisodeNumber").value=selectedEpisode?.episode_number||"";$("scriptEpisodeNumber").disabled=!selected||selected==="__legacy"||!can("script");
    $("scriptText").placeholder=selected?"Сцена 1\nПерсонаж: реплика...":"Сначала выбери серию";
    $("scriptText").disabled=!selected;
-   $("saveScript").disabled=!isAdmin()||!selected;
+   $("saveScript").disabled=!can("script")||!selected;
    status("scriptStatus",selected==="__legacy"?"Это прежний общий сценарий. Новые сценарии сохраняй отдельно для каждой серии.":selected?"Сценарий выбранной серии.":"Добавь серию во вкладке «Серии», затем выбери её здесь.");
  }
  async function loadScript(){const {data,error}=await db.from("project_script").select("*").eq("id",1).maybeSingle();if(error){$("scriptText").placeholder=error.message;return}parseScriptBody(data?.body||"");scriptDataLoaded=true;populateScriptEpisodes();}
  $("scriptEpisodeSelect").onchange=showSelectedScript;
  $("saveScript").onclick=async()=>{
-   if(!isAdmin())return;const selected=$("scriptEpisodeSelect").value;if(!selected)return;
+   if(!can("script"))return;const selected=$("scriptEpisodeSelect").value;if(!selected)return;
    const text=$("scriptText").value;
+   if(selected!=="__legacy"){const {error:episodeUpdateError}=await db.from("episodes").update({episode_number:$("scriptEpisodeNumber").value.trim()}).eq("id",selected);if(episodeUpdateError){status("scriptStatus","Не удалось сохранить номер серии: "+episodeUpdateError.message);return}}
    if(selected==="__legacy")legacyScript=text;else episodeScripts[selected]=text;
    const body=JSON.stringify({__format:"episode_scripts_v1",scripts:episodeScripts,legacy:legacyScript});
    const {error}=await db.from("project_script").upsert({id:1,body,updated_by:currentUser.id,updated_at:new Date().toISOString()});
    if(error)alert(error.message);else status("scriptStatus","Сценарий сохранён.");
  };
+ async function loadTeamRoles(){
+   const {data,error}=await db.from("site_settings").select("value").eq("key","team_roles").maybeSingle();
+   if(!error&&data?.value){try{teamRoles=Array.isArray(data.value)?data.value:JSON.parse(data.value)}catch(e){}}
+   if(!Array.isArray(teamRoles))teamRoles=[];
+   if(!teamRoles.some(r=>r.name==="Участник"))teamRoles.unshift({name:"Участник",permissions:["shoots","script"]});
+   renderRoles();
+   if(currentUser){document.querySelectorAll(".tabBtn[data-tab]").forEach(b=>{const key=b.dataset.tab;b.hidden=["users","roles"].includes(key)?!isAdmin():!can(key)});$("scriptText").readOnly=!can("script");$("saveScript").hidden=!can("script");}
+ }
+ function renderRoles(){
+   const host=$("rolesList");if(host)host.innerHTML=teamRoles.map(r=>`<div class="dataEntry"><div><b>${esc(r.name)}</b><br><small>${esc((r.permissions||[]).join(", ")||"Нет разрешённых разделов")}</small></div><div class="adminActions"><button class="alt" data-role-edit-name="${esc(r.name)}">Изменить</button>${r.name==="Участник"?"":`<button class="danger" data-role-delete-name="${esc(r.name)}">Удалить</button>`}</div></div>`).join("");
+   if($("newUserRole"))$("newUserRole").innerHTML=teamRoles.map(r=>`<option value="${esc(r.name)}">${esc(r.name)}</option>`).join("");
+   host?.querySelectorAll("[data-role-edit-name]").forEach(b=>b.onclick=()=>{const r=teamRoles.find(x=>x.name===b.dataset.roleEditName);if(!r)return;editingRoleName=r.name;$("roleName").value=r.name;document.querySelectorAll(".rolePermission").forEach(c=>c.checked=(r.permissions||[]).includes(c.value));$("saveRoleBtn").textContent="Сохранить изменения";$("cancelRoleEdit").hidden=false});
+   host?.querySelectorAll("[data-role-delete-name]").forEach(b=>b.onclick=async()=>{const name=b.dataset.roleDeleteName;if(!confirm(`Удалить роль «${name}»? Сначала переназначь пользователей.`))return;teamRoles=teamRoles.filter(r=>r.name!==name);await persistTeamRoles()});
+ }
+ async function persistTeamRoles(){const {error}=await db.from("site_settings").upsert({key:"team_roles",value:JSON.stringify(teamRoles),updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:"key"});if(error){status("rolesStatus","Ошибка сохранения ролей: "+error.message);return false}renderRoles();status("rolesStatus","Роли и права сохранены.");return true}
+ function clearRoleForm(){editingRoleName=null;$("roleName").value="";document.querySelectorAll(".rolePermission").forEach(c=>c.checked=false);$("saveRoleBtn").textContent="Сохранить роль";$("cancelRoleEdit").hidden=true}
+ $("saveRoleBtn").onclick=async()=>{if(!isAdmin())return;const name=$("roleName").value.trim();if(!name){status("rolesStatus","Укажи название роли.");return}const permissions=[...document.querySelectorAll(".rolePermission:checked")].map(c=>c.value);const item={name,permissions};if(editingRoleName)teamRoles=teamRoles.map(r=>r.name===editingRoleName?item:r);else if(teamRoles.some(r=>r.name.toLowerCase()===name.toLowerCase())){status("rolesStatus","Такая роль уже существует.");return}else teamRoles.push(item);if(await persistTeamRoles())clearRoleForm()};
+ $("cancelRoleEdit").onclick=clearRoleForm;
  async function loadUsers(){if(!isAdmin())return;const {data,error}=await db.from("profiles").select("id,username,display_name,role,email,created_at").order("created_at");if(error){$("userList").textContent=error.message;return}
    $("statUsers").textContent=(data||[]).length;
-   $("userList").innerHTML=(data||[]).map(u=>`<div class="dataEntry"><div><b>${esc(u.display_name||"Без имени")}</b><br><small>Логин: ${esc(u.username||"не назначен")} · ${esc(u.email||"")}</small></div><div class="adminActions"><select data-role="${u.id}"><option value="member" ${u.role==="member"?"selected":""}>Участник</option><option value="admin" ${u.role==="admin"?"selected":""}>Администратор</option></select><button class="alt" data-role-save="${u.id}">Сохранить роль</button></div></div>`).join("");
+   $("userList").innerHTML=(data||[]).map(u=>`<div class="dataEntry"><div><b>${esc(u.display_name||"Без имени")}</b><br><small>Логин: ${esc(u.username||"не назначен")} · ${esc(u.email||"")}</small></div><div class="adminActions"><select data-role="${u.id}">${teamRoles.map(r=>`<option value="${esc(r.name)}" ${u.role===r.name?"selected":""}>${esc(r.name)}</option>`).join("")}<option value="admin" ${u.role==="admin"?"selected":""}>Администратор</option></select><button class="alt" data-role-save="${u.id}">Сохранить роль</button></div></div>`).join("");
    $("userList").querySelectorAll("[data-role-save]").forEach(b=>b.onclick=async()=>{const id=b.dataset.roleSave,role=$("userList").querySelector(`[data-role="${id}"]`).value;const {error}=await db.from("profiles").update({role}).eq("id",id);if(error)alert(error.message);else{if(id===currentUser.id){profile.role=role;showApp()}loadUsers()}});
  }
+ $("createUserBtn").onclick=async()=>{if(!isAdmin())return;const email=$("newUserEmail").value.trim(),password=$("newUserPassword").value,display_name=$("newUserName").value.trim(),username=$("newUserLogin").value.trim(),role=$("newUserRole").value;if(!email||password.length<8){status("createUserStatus","Укажи почту и пароль не короче 8 символов.");return}status("createUserStatus","Создаю аккаунт…");const {data,error}=await db.functions.invoke("admin-create-user",{body:{email,password,display_name,username,role}});if(error){status("createUserStatus","Не удалось создать пользователя. Проверь, что развёрнута функция admin-create-user: "+error.message);return}status("createUserStatus",data?.message||"Пользователь создан.");["newUserEmail","newUserPassword","newUserName","newUserLogin"].forEach(id=>$(id).value="");await loadUsers()};
  async function loadPosterSetting(){
    if(!db)return;
    const {data,error}=await db.from("site_settings").select("value").eq("key","main_poster_url").maybeSingle();
@@ -734,7 +807,7 @@ section{padding:62px 0}
    }
  }
  $("uploadPoster").onclick=async()=>{
-   if(!isAdmin()){status("posterStatus","Недостаточно прав.");return}
+   if(!can("poster")){status("posterStatus","Недостаточно прав.");return}
    const file=$("posterFile").files?.[0];
    if(!file){status("posterStatus","Сначала выбери изображение.");return}
    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){status("posterStatus","Поддерживаются JPG, PNG и WebP.");return}
@@ -756,7 +829,7 @@ section{padding:62px 0}
    const f=$("posterFile").files?.[0];if(f)$("posterPreview").src=URL.createObjectURL(f);
  };
  $("saveHomepageContent").onclick=async()=>{
-   if(!isAdmin()){status('homepageStatus','Недостаточно прав.');return}
+   if(!can("homepage")){status('homepageStatus','Недостаточно прав.');return}
    const content={};Object.entries(homepageFields).forEach(([key,id])=>content[key]=$(id).value.trim());
    status('homepageStatus','Сохраняю изменения…');
    const {error}=await db.from('site_settings').upsert({key:'homepage_content',value:JSON.stringify(content),updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:'key'});
@@ -787,7 +860,7 @@ section{padding:62px 0}
    renderHomepageBlocks();renderAdminHomepageBlocks();status("homeBlocksStatus","Блоки главной страницы сохранены и опубликованы.");return true;
  }
  $("saveHomeBlock").onclick=async()=>{
-   if(!isAdmin())return;const title=$("homeBlockTitle").value.trim(),textValue=$("homeBlockText").value.trim();
+   if(!can("homepage"))return;const title=$("homeBlockTitle").value.trim(),textValue=$("homeBlockText").value.trim();
    if(!title||!textValue){status("homeBlocksStatus","Заполни заголовок и текст блока.");return}
    const item={id:editingHomeBlockId||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())),title,text:textValue};
    if(editingHomeBlockId)homepageBlocks=homepageBlocks.map(x=>x.id===editingHomeBlockId?item:x);else homepageBlocks.push(item);
@@ -819,7 +892,7 @@ section{padding:62px 0}
    renderSocialLinks();renderAdminSocialLinks();status("socialStatus","Ссылки сохранены и опубликованы на сайте.");return true;
  }
  $("saveSocialLink").onclick=async()=>{
-   if(!isAdmin())return;const platform=$("socialPlatform").value,label=$("socialLabel").value.trim(),raw=$("socialUrl").value.trim();
+   if(!can("homepage"))return;const platform=$("socialPlatform").value,label=$("socialLabel").value.trim(),raw=$("socialUrl").value.trim();
    let url;try{url=new URL(raw);if(!["http:","https:"].includes(url.protocol))throw 0}catch(e){status("socialStatus","Укажи корректную ссылку, начинающуюся с https:// или http://.");return}
    const item={id:editingSocialId||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())),platform,label,url:url.href};
    if(editingSocialId)socialLinks=socialLinks.map(x=>x.id===editingSocialId?item:x);else socialLinks.push(item);
@@ -839,7 +912,7 @@ section{padding:62px 0}
  }
  function renderAdminActors(){
    const host=$("adminActorsList");if(!host)return;
-   host.innerHTML=actors.length?actors.map(a=>`<div class="dataEntry"><div><b>${esc(a.name)}</b><br><small>${esc(a.role||"Роль не указана")}</small></div><div class="adminActions"><button class="alt" data-actor-edit="${esc(a.id)}">Изменить</button><button class="danger" data-actor-delete="${esc(a.id)}">Удалить</button></div></div>`).join(""):'<p class="hint">Актёры пока не добавлены.</p>';
+   host.innerHTML=actors.length?actors.map(a=>`<div class="dataEntry"><div><b>${esc(a.name)}</b><br><small>${esc(a.role||"Роль не указана")}</small></div>${can("actors")?`<div class="adminActions"><button class="alt" data-actor-edit="${esc(a.id)}">Изменить</button><button class="danger" data-actor-delete="${esc(a.id)}">Удалить</button></div>`:""}</div>`).join(""):'<p class="hint">Актёры пока не добавлены.</p>';
    host.querySelectorAll("[data-actor-edit]").forEach(b=>b.onclick=()=>{const a=actors.find(x=>x.id===b.dataset.actorEdit);if(!a)return;editingActorId=a.id;$("actorName").value=a.name||"";$("actorRole").value=a.role||"";$("actorBio").value=a.bio||"";$("actorPhoto").value=a.photo||"";$("actorFormTitle").textContent="✎ Изменить актёра";$("saveActor").textContent="Сохранить изменения";$("cancelActorEdit").hidden=false;});
    host.querySelectorAll("[data-actor-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("Удалить актёра с сайта?"))return;actors=actors.filter(x=>x.id!==b.dataset.actorDelete);await persistActors();if(editingActorId===b.dataset.actorDelete)clearActorForm();});
  }
@@ -850,7 +923,7 @@ section{padding:62px 0}
    renderActors();renderAdminActors();status("actorsAdminStatus","Список актёров опубликован на сайте.");return true;
  }
  $("saveActor").onclick=async()=>{
-   if(!isAdmin())return;const name=$("actorName").value.trim();if(!name){status("actorsAdminStatus","Укажи имя актёра.");return}
+   if(!can("actors"))return;const name=$("actorName").value.trim();if(!name){status("actorsAdminStatus","Укажи имя актёра.");return}
    const photo=$("actorPhoto").value.trim();if(photo){try{const u=new URL(photo);if(!["http:","https:"].includes(u.protocol))throw 0}catch(e){status("actorsAdminStatus","Укажи корректную ссылку на фотографию.");return}}
    const item={id:editingActorId||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())),name,role:$("actorRole").value.trim(),bio:$("actorBio").value.trim(),photo};
    if(editingActorId)actors=actors.map(x=>x.id===editingActorId?item:x);else actors.push(item);
@@ -864,7 +937,7 @@ section{padding:62px 0}
  }
  function renderAdminNews(){
    const host=$("adminNewsList");if(!host)return;
-   host.innerHTML=newsPosts.length?newsPosts.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(n=>`<div class="dataEntry"><div><b>${esc(n.title)}</b><p class="hint">${esc(n.date||"Без даты")}</p><small>${esc(n.text)}</small></div><div class="adminActions"><button class="alt" data-news-edit="${esc(n.id)}">Изменить</button><button class="danger" data-news-delete="${esc(n.id)}">Удалить</button></div></div>`).join(""):'<p class="hint">Новостей пока нет.</p>';
+   host.innerHTML=newsPosts.length?newsPosts.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(n=>`<div class="dataEntry"><div><b>${esc(n.title)}</b><p class="hint">${esc(n.date||"Без даты")}</p><small>${esc(n.text)}</small></div><div class="adminActions">${can("news")?`<button class="alt" data-news-edit="${esc(n.id)}">Изменить</button><button class="danger" data-news-delete="${esc(n.id)}">Удалить</button>`:""}</div></div>`).join(""):'<p class="hint">Новостей пока нет.</p>';
    host.querySelectorAll("[data-news-edit]").forEach(b=>b.onclick=()=>editNewsPost(b.dataset.newsEdit));
    host.querySelectorAll("[data-news-delete]").forEach(b=>b.onclick=()=>deleteNewsPost(b.dataset.newsDelete));
  }
@@ -884,7 +957,7 @@ section{padding:62px 0}
    renderNewsPosts();renderAdminNews();status("newsAdminStatus","Новости сохранены и опубликованы на сайте.");return true;
  }
  $("saveNewsPost").onclick=async()=>{
-   if(!isAdmin()){status("newsAdminStatus","Недостаточно прав.");return}
+   if(!can("news")){status("newsAdminStatus","Недостаточно прав.");return}
    const title=$("newsPostTitle").value.trim(),textValue=$("newsPostText").value.trim();
    if(!title||!textValue){status("newsAdminStatus","Заполни заголовок и текст новости.");return}
    const item={id:editingNewsId||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())),title,text:textValue,date:$("newsPostDate").value||""};
@@ -892,8 +965,8 @@ section{padding:62px 0}
    if(await persistNewsPosts())clearNewsForm();
  };
  $("cancelNewsEdit").onclick=clearNewsForm;
- async function deleteNewsPost(id){if(!isAdmin()||!confirm("Удалить эту новость?"))return;newsPosts=newsPosts.filter(n=>n.id!==id);await persistNewsPosts();if(editingNewsId===id)clearNewsForm()}
- async function loadAll(){await Promise.all([loadShows(),loadShoots(),loadHomepageContent(),loadHomepageBlocks(),loadSocialLinks(),loadActors(),loadNewsPosts(),isAdmin()?loadUsers():Promise.resolve(),isAdmin()?loadPosterSetting():Promise.resolve()]);await loadEpisodes();await loadScript()}
+ async function deleteNewsPost(id){if(!can("news")||!confirm("Удалить эту новость?"))return;newsPosts=newsPosts.filter(n=>n.id!==id);await persistNewsPosts();if(editingNewsId===id)clearNewsForm()}
+ async function loadAll(){await loadTeamRoles();await Promise.all([loadShows(),loadShoots(),loadHomepageContent(),loadHomepageBlocks(),loadSocialLinks(),loadActors(),loadNewsPosts(),isAdmin()?loadUsers():Promise.resolve(),can("poster")?loadPosterSetting():Promise.resolve()]);await loadEpisodes();await loadScript()}
  init();
 })();
 </script>
