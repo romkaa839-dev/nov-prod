@@ -45,7 +45,7 @@ body{background:#fff!important;color:#17232d!important}
 
 </style>
 </head><body>
-<header class="wrap nav"><a class="brand" id="secretBrand" href="#top">НОВОСЕЛЬЕ <span>ПРОДАКШЕН</span></a><nav class="navlinks"><a href="#episodes">Серии</a><a href="#about">О студии</a><a href="#news">Новости</a><a href="#admin" id="openAdminLink">Кабинет команды</a></nav></header>
+<header class="wrap nav"><a class="brand" id="secretBrand" href="#top">НОВОСЕЛЬЕ <span>ПРОДАКШЕН</span></a><nav class="navlinks"><a href="#episodes">Серии</a><a href="#about">О студии</a><a href="#actors">Наши актёры</a><a href="#news">Новости</a><a href="#admin" id="openAdminLink">Кабинет команды</a></nav></header>
 <main id="top" class="wrap">
 <section class="hero"><div><div class="eyebrow">Независимая молодёжная студия</div><h1>Истории,<br>которые <span>затягивают.</span></h1><p class="lead">Добро пожаловать в «Новоселье Продакшен» — место, где рождаются собственные сериалы, герои и целые миры. Смотри премьеры и следи за новыми выпусками.</p><div class="actions"><a class="btn" href="#episodes">▶ Смотреть сериал</a><a class="btn secondary" href="#about">О проекте</a></div></div>
 <div class="poster" id="posterAdminTrigger" aria-label="Постер проекта">
@@ -53,6 +53,8 @@ body{background:#fff!important;color:#17232d!important}
 </div></section>
 <section id="episodes"><div class="section-head"><div><div class="eyebrow">Смотри онлайн</div><h2>Наши сериалы</h2></div><div class="muted">Смотри все проекты студии</div></div><div id="episodeGrid"></div><p class="notice" id="episodeNotice">Это макет страницы сериала. Видео появятся здесь, когда будут готовы серии.</p></section>
 <section id="about"><div class="section-head"><div><div class="eyebrow">Кто мы</div><h2>О студии</h2></div></div><div class="about"><div class="about-card"><h3>Новоселье Продакшен</h3><p>Небольшая творческая студия, которая создаёт свои истории. Здесь будут публиковаться серии, трейлеры, постеры и новости проектов.</p></div><div class="about-card"><h3>Наш первый проект</h3><p>«Школьный День» — молодёжная история о друзьях, которые после уроков оказываются в загадочной версии своей школы. Чтобы вернуться домой, им нужно найти все части пароля.</p></div></div></section>
+<section id="customHomepageBlocks" aria-label="Дополнительные блоки главной страницы"></section>
+<section id="actors"><div class="section-head"><div><div class="eyebrow">Лица наших историй</div><h2>Наши актёры</h2></div><div class="muted">Знакомься с теми, кто играет в наших проектах</div></div><div id="actorsGrid" class="episode-grid"><p class="muted">Скоро здесь появятся наши актёры.</p></div></section>
 <section id="news"><div class="section-head"><div><div class="eyebrow">Будь в курсе</div><h2>Новости проекта</h2></div></div><div id="newsList"><div class="news-card"><div class="news-icon">✦</div><div><h3>Сайт открыт!</h3><p>Это первая версия сайта «Новоселье Продакшен». Следи за обновлениями — здесь появятся новости о съёмках, трейлеры и даты выхода серий.</p></div></div></div></section>
 </main><footer class="wrap footer"><span>© 2026 Новоселье Продакшен</span><span>Собственные истории. Большие приключения.</span></footer>
 <style>
@@ -304,6 +306,13 @@ section{padding:62px 0}
   .episode:hover, .poster:hover, .btn:hover, .siteBtn:hover { transform: none; }
 }
 
+
+/* Дополнительные блоки главной и карточки актёров */
+.custom-home-block{padding:25px;border:1px solid #dce8ee;border-radius:18px;background:linear-gradient(135deg,#f3fbf7,#f1f7ff);margin:14px 0;color:#17334b}
+.custom-home-block h2{margin:0 0 10px;font-size:25px}.custom-home-block p{margin:0;color:#536b7d;line-height:1.75;white-space:pre-wrap}
+.actor-card{background:#fff;border:1px solid #e0e9ee;border-radius:16px;overflow:hidden;color:#17334b}
+.actor-photo{height:220px;background:linear-gradient(135deg,#e4f4ed,#e8f1fb);display:grid;place-items:center;color:#6b8795;font-size:54px;overflow:hidden}
+.actor-photo img{width:100%;height:100%;object-fit:cover;display:block}.actor-body{padding:17px}.actor-body h3{margin:0 0 6px;font-size:18px}.actor-role{color:#087e61;font-size:13px;font-weight:800;margin-bottom:9px}.actor-body p{margin:0;color:#637889;font-size:13px;line-height:1.6;white-space:pre-wrap}
 </style>
 <div id="adminOverlay">
  <div class="adminBox">
@@ -322,6 +331,7 @@ section{padding:62px 0}
     <button class="tabBtn" data-tab="script">📖 Сценарий</button>
     <button class="tabBtn adminOnly" data-tab="homepage" hidden>✏️ Главная страница</button>
     <button class="tabBtn adminOnly" data-tab="news" hidden>📰 Новости</button>
+    <button class="tabBtn adminOnly" data-tab="actors" hidden>🎭 Наши актёры</button>
     <button class="tabBtn adminOnly" data-tab="poster" hidden>🖼 Постер</button>
     <button class="tabBtn adminOnly" data-tab="users" hidden>👥 Пользователи</button>
    </div>
@@ -387,6 +397,14 @@ section{padding:62px 0}
        <label>Текст новости</label><textarea id="homeNewsCardText"></textarea>
       </div>
      </div>
+     <div class="adminSection">
+      <h3>＋ Свои блоки на главной странице</h3>
+      <p class="hint">Создавай дополнительные информационные блоки с собственным заголовком и текстом. Они появятся на главной странице после сохранения.</p>
+      <label for="homeBlockTitle">Заголовок блока</label><input id="homeBlockTitle" maxlength="120" placeholder="Например: Скоро премьера">
+      <label for="homeBlockText">Текст блока</label><textarea id="homeBlockText" maxlength="3000" placeholder="Напиши, что хочешь рассказать посетителям сайта..."></textarea>
+      <div class="adminActions"><button id="saveHomeBlock">Добавить блок</button><button class="alt" id="cancelHomeBlockEdit" hidden>Отмена</button></div>
+      <div id="homeBlocksAdminList"></div><p id="homeBlocksStatus" class="hint" aria-live="polite"></p>
+     </div>
      <div class="adminActions"><button id="saveHomepageContent">Сохранить изменения</button></div>
      <p id="homepageStatus" class="hint" aria-live="polite"></p>
     </div>
@@ -402,6 +420,20 @@ section{padding:62px 0}
       <p id="newsAdminStatus" class="hint" aria-live="polite"></p>
      </div>
      <div class="adminSection"><h3>Опубликованные новости</h3><div id="adminNewsList"></div></div>
+    </div>
+   </section>
+   <section id="tab-actors" class="tab">
+    <div class="adminGrid">
+     <div class="adminSection">
+      <h3 id="actorFormTitle">＋ Добавить актёра</h3>
+      <label for="actorName">Имя актёра</label><input id="actorName" maxlength="100" placeholder="Имя и фамилия">
+      <label for="actorRole">Кого играет</label><input id="actorRole" maxlength="120" placeholder="Например: Артём — главный герой">
+      <label for="actorBio">Описание</label><textarea id="actorBio" maxlength="1200" placeholder="Небольшая информация об актёре"></textarea>
+      <label for="actorPhoto">Ссылка на фотографию (необязательно)</label><input id="actorPhoto" type="url" placeholder="https://...">
+      <div class="adminActions"><button id="saveActor">Опубликовать актёра</button><button class="alt" id="cancelActorEdit" hidden>Отмена</button></div>
+      <p id="actorsAdminStatus" class="hint" aria-live="polite"></p>
+     </div>
+     <div class="adminSection"><h3>Опубликованные актёры</h3><div id="adminActorsList"></div></div>
     </div>
    </section>
    <section id="tab-poster" class="tab">
@@ -429,7 +461,7 @@ section{padding:62px 0}
  const SUPABASE_ANON_KEY = "sb_publishable_snxkbCWd3IHJ0c8HLNrsmw_v0HdFQwX";
  const $ = id => document.getElementById(id);
  const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- let db=null, currentUser=null, profile=null, episodes=[], shows=[], shoots=[], editingEpisode=null, editingShoot=null, newsPosts=[], editingNewsId=null;
+ let db=null, currentUser=null, profile=null, episodes=[], shows=[], shoots=[], editingEpisode=null, editingShoot=null, newsPosts=[], editingNewsId=null, homepageBlocks=[], editingHomeBlockId=null, actors=[], editingActorId=null;
  const isAdmin=()=>profile?.role==="admin";
  const status=(id,msg)=>{ if($(id)) $(id).textContent=msg; };
  const homepageDefaults={aboutEyebrow:"Кто мы",aboutTitle:"О студии",aboutCardTitle:"Новоселье Продакшен",aboutCardText:"Небольшая творческая студия, которая создаёт свои истории. Здесь будут публиковаться серии, трейлеры, постеры и новости проектов.",projectTitle:"Наш первый проект",projectText:"«Школьный День» — молодёжная история о друзьях, которые после уроков оказываются в загадочной версии своей школы. Чтобы вернуться домой, им нужно найти все части пароля.",newsEyebrow:"Будь в курсе",newsTitle:"Новости проекта",newsCardTitle:"Сайт открыт!",newsCardText:"Это первая версия сайта «Новоселье Продакшен». Следи за обновлениями — здесь появятся новости о съёмках, трейлеры и даты выхода серий."};
@@ -478,7 +510,7 @@ section{padding:62px 0}
    if(!window.supabase){showAuth("Не удалось загрузить библиотеку Supabase.");return}
    if(SUPABASE_URL.startsWith("ВСТАВЬТЕ")){showAuth("Сначала вставь URL и anon public key проекта Supabase в начале скрипта.");return}
    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-   await Promise.all([loadPosterSetting(),loadHomepageContent(),loadNewsPosts(),loadShows()]);await loadEpisodes();
+   await Promise.all([loadPosterSetting(),loadHomepageContent(),loadHomepageBlocks(),loadActors(),loadNewsPosts(),loadShows()]);await loadEpisodes();
    const {data:{session}}=await db.auth.getSession();
    if(session) await enter(session.user);
    db.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>{if(session&&!currentUser)enter(session.user);else if(!session){currentUser=null;profile=null;showAuth("Сессия завершена.");}},0)});
@@ -688,6 +720,68 @@ section{padding:62px 0}
    if(error){status('homepageStatus','Не удалось сохранить: '+error.message);return}
    applyHomepageContent(content);status('homepageStatus','Изменения сохранены и опубликованы на главной странице.');
  };
+ async function loadHomepageBlocks(){
+   const {data,error}=await db.from("site_settings").select("value").eq("key","homepage_blocks").maybeSingle();
+   if(error){console.warn("Не удалось загрузить блоки главной:",error.message);return}
+   try{homepageBlocks=data?.value?(Array.isArray(data.value)?data.value:JSON.parse(data.value)):[]}catch(e){homepageBlocks=[]}
+   if(!Array.isArray(homepageBlocks))homepageBlocks=[];
+   renderHomepageBlocks();renderAdminHomepageBlocks();
+ }
+ function renderHomepageBlocks(){
+   const host=$("customHomepageBlocks");if(!host)return;
+   host.innerHTML=homepageBlocks.map(b=>`<article class="custom-home-block"><h2>${esc(b.title)}</h2><p>${esc(b.text)}</p></article>`).join("");
+ }
+ function renderAdminHomepageBlocks(){
+   const host=$("homeBlocksAdminList");if(!host)return;
+   host.innerHTML=homepageBlocks.length?homepageBlocks.map(b=>`<div class="dataEntry"><div><b>${esc(b.title)}</b><br><small>${esc(b.text).slice(0,180)}</small></div><div class="adminActions"><button class="alt" data-homeblock-edit="${esc(b.id)}">Изменить</button><button class="danger" data-homeblock-delete="${esc(b.id)}">Удалить</button></div></div>`).join(""):'<p class="hint">Дополнительных блоков пока нет.</p>';
+   host.querySelectorAll("[data-homeblock-edit]").forEach(b=>b.onclick=()=>{const item=homepageBlocks.find(x=>x.id===b.dataset.homeblockEdit);if(!item)return;editingHomeBlockId=item.id;$("homeBlockTitle").value=item.title;$("homeBlockText").value=item.text;$("saveHomeBlock").textContent="Сохранить блок";$("cancelHomeBlockEdit").hidden=false;});
+   host.querySelectorAll("[data-homeblock-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("Удалить этот блок с главной страницы?"))return;homepageBlocks=homepageBlocks.filter(x=>x.id!==b.dataset.homeblockDelete);await persistHomepageBlocks();if(editingHomeBlockId===b.dataset.homeblockDelete)clearHomeBlockForm();});
+ }
+ function clearHomeBlockForm(){editingHomeBlockId=null;$("homeBlockTitle").value="";$("homeBlockText").value="";$("saveHomeBlock").textContent="Добавить блок";$("cancelHomeBlockEdit").hidden=true;}
+ async function persistHomepageBlocks(){
+   const {error}=await db.from("site_settings").upsert({key:"homepage_blocks",value:JSON.stringify(homepageBlocks),updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:"key"});
+   if(error){status("homeBlocksStatus","Не удалось сохранить: "+error.message);return false}
+   renderHomepageBlocks();renderAdminHomepageBlocks();status("homeBlocksStatus","Блоки главной страницы сохранены и опубликованы.");return true;
+ }
+ $("saveHomeBlock").onclick=async()=>{
+   if(!isAdmin())return;const title=$("homeBlockTitle").value.trim(),textValue=$("homeBlockText").value.trim();
+   if(!title||!textValue){status("homeBlocksStatus","Заполни заголовок и текст блока.");return}
+   const item={id:editingHomeBlockId||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())),title,text:textValue};
+   if(editingHomeBlockId)homepageBlocks=homepageBlocks.map(x=>x.id===editingHomeBlockId?item:x);else homepageBlocks.push(item);
+   if(await persistHomepageBlocks())clearHomeBlockForm();
+ };
+ $("cancelHomeBlockEdit").onclick=clearHomeBlockForm;
+ async function loadActors(){
+   const {data,error}=await db.from("site_settings").select("value").eq("key","studio_actors").maybeSingle();
+   if(error){console.warn("Не удалось загрузить актёров:",error.message);return}
+   try{actors=data?.value?(Array.isArray(data.value)?data.value:JSON.parse(data.value)):[]}catch(e){actors=[]}
+   if(!Array.isArray(actors))actors=[];
+   renderActors();renderAdminActors();
+ }
+ function renderActors(){
+   const host=$("actorsGrid");if(!host)return;
+   host.innerHTML=actors.length?actors.map(a=>`<article class="actor-card"><div class="actor-photo">${a.photo?`<img src="${esc(a.photo)}" alt="${esc(a.name)}" loading="lazy">`:'🎭'}</div><div class="actor-body"><h3>${esc(a.name)}</h3>${a.role?`<div class="actor-role">${esc(a.role)}</div>`:""}<p>${esc(a.bio||"")}</p></div></article>`).join(""):'<p class="muted">Пока актёры не добавлены. Скоро здесь появятся лица наших фильмов и сериалов!</p>';
+ }
+ function renderAdminActors(){
+   const host=$("adminActorsList");if(!host)return;
+   host.innerHTML=actors.length?actors.map(a=>`<div class="dataEntry"><div><b>${esc(a.name)}</b><br><small>${esc(a.role||"Роль не указана")}</small></div><div class="adminActions"><button class="alt" data-actor-edit="${esc(a.id)}">Изменить</button><button class="danger" data-actor-delete="${esc(a.id)}">Удалить</button></div></div>`).join(""):'<p class="hint">Актёры пока не добавлены.</p>';
+   host.querySelectorAll("[data-actor-edit]").forEach(b=>b.onclick=()=>{const a=actors.find(x=>x.id===b.dataset.actorEdit);if(!a)return;editingActorId=a.id;$("actorName").value=a.name||"";$("actorRole").value=a.role||"";$("actorBio").value=a.bio||"";$("actorPhoto").value=a.photo||"";$("actorFormTitle").textContent="✎ Изменить актёра";$("saveActor").textContent="Сохранить изменения";$("cancelActorEdit").hidden=false;});
+   host.querySelectorAll("[data-actor-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("Удалить актёра с сайта?"))return;actors=actors.filter(x=>x.id!==b.dataset.actorDelete);await persistActors();if(editingActorId===b.dataset.actorDelete)clearActorForm();});
+ }
+ function clearActorForm(){editingActorId=null;["actorName","actorRole","actorBio","actorPhoto"].forEach(id=>$(id).value="");$("actorFormTitle").textContent="＋ Добавить актёра";$("saveActor").textContent="Опубликовать актёра";$("cancelActorEdit").hidden=true;}
+ async function persistActors(){
+   const {error}=await db.from("site_settings").upsert({key:"studio_actors",value:JSON.stringify(actors),updated_by:currentUser.id,updated_at:new Date().toISOString()},{onConflict:"key"});
+   if(error){status("actorsAdminStatus","Не удалось сохранить: "+error.message);return false}
+   renderActors();renderAdminActors();status("actorsAdminStatus","Список актёров опубликован на сайте.");return true;
+ }
+ $("saveActor").onclick=async()=>{
+   if(!isAdmin())return;const name=$("actorName").value.trim();if(!name){status("actorsAdminStatus","Укажи имя актёра.");return}
+   const photo=$("actorPhoto").value.trim();if(photo){try{const u=new URL(photo);if(!["http:","https:"].includes(u.protocol))throw 0}catch(e){status("actorsAdminStatus","Укажи корректную ссылку на фотографию.");return}}
+   const item={id:editingActorId||((crypto.randomUUID&&crypto.randomUUID())||String(Date.now())),name,role:$("actorRole").value.trim(),bio:$("actorBio").value.trim(),photo};
+   if(editingActorId)actors=actors.map(x=>x.id===editingActorId?item:x);else actors.push(item);
+   if(await persistActors())clearActorForm();
+ };
+ $("cancelActorEdit").onclick=clearActorForm;
  function renderNewsPosts(){
    const host=$("newsList");
    if(!host)return;
@@ -724,7 +818,7 @@ section{padding:62px 0}
  };
  $("cancelNewsEdit").onclick=clearNewsForm;
  async function deleteNewsPost(id){if(!isAdmin()||!confirm("Удалить эту новость?"))return;newsPosts=newsPosts.filter(n=>n.id!==id);await persistNewsPosts();if(editingNewsId===id)clearNewsForm()}
- async function loadAll(){await Promise.all([loadShows(),loadShoots(),loadHomepageContent(),loadNewsPosts(),isAdmin()?loadUsers():Promise.resolve(),isAdmin()?loadPosterSetting():Promise.resolve()]);await loadEpisodes();await loadScript()}
+ async function loadAll(){await Promise.all([loadShows(),loadShoots(),loadHomepageContent(),loadHomepageBlocks(),loadActors(),loadNewsPosts(),isAdmin()?loadUsers():Promise.resolve(),isAdmin()?loadPosterSetting():Promise.resolve()]);await loadEpisodes();await loadScript()}
  init();
 })();
 </script>
