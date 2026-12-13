@@ -360,7 +360,7 @@ section{padding:62px 0}
     </div>
    </section>
    <section id="tab-script" class="tab">
-    <div class="adminPanel"><h3>Общий сценарий проекта</h3><p class="hint">Одна актуальная версия сценария, доступная участникам команды на просмотр.</p><textarea id="scriptText" style="min-height:360px" placeholder="Сцена 1&#10;Персонаж: реплика..."></textarea><div class="adminActions"><button id="saveScript">Сохранить сценарий</button></div></div>
+    <div class="adminPanel"><h3>Сценарии серий</h3><p class="hint">У каждой серии свой отдельный сценарий: выбери серию из списка, напиши или отредактируй её сценарий и сохрани. Например, серия 1 — сценарий 1, серия 2 — сценарий 2.</p><label for="scriptEpisodeSelect">Серия</label><select id="scriptEpisodeSelect"><option value="">Сначала добавь серию</option></select><textarea id="scriptText" style="min-height:360px" placeholder="Сцена 1&#10;Персонаж: реплика..."></textarea><div class="adminActions"><button id="saveScript">Сохранить сценарий серии</button></div><p class="hint" id="scriptStatus" aria-live="polite"></p></div>
    </section>
    <section id="tab-homepage" class="tab">
     <div class="adminPanel">
@@ -576,7 +576,7 @@ section{padding:62px 0}
  async function loadEpisodes(){
    const {data,error}=await db.from("episodes").select("*").order("created_at",{ascending:false});
    if(error){$("episodeNotice").textContent="Не удалось загрузить серии: "+error.message;return}
-   episodes=data||[];renderEpisodes();renderEpisodeAdmin();
+   episodes=data||[];renderEpisodes();renderEpisodeAdmin();if(scriptDataLoaded)populateScriptEpisodes();
  }
  function clearEpisode(){editingEpisode=null;$("epTitle").value=$("epNumber").value=$("epDescription").value=$("epUrl").value="";$("episodeFormTitle").textContent="＋ Добавить серию";$("saveEpisode").textContent="Опубликовать";$("cancelEpisode").hidden=true}
  function editEpisode(id){const e=episodes.find(x=>x.id===id);if(!e)return;editingEpisode=id;$("epShow").value=e.season||"Школьный День";$("epTitle").value=e.title;$("epNumber").value=e.episode_number||"";$("epDescription").value=e.description||"";$("epUrl").value=e.video_url||"";$("episodeFormTitle").textContent="✎ Изменить серию";$("saveEpisode").textContent="Сохранить";$("cancelEpisode").hidden=false}
@@ -607,8 +607,40 @@ section{padding:62px 0}
    const {error}=await q;if(error)alert(error.message);else{clearShoot();loadShoots()}
  };
  $("cancelShoot").onclick=clearShoot;
- async function loadScript(){const {data,error}=await db.from("project_script").select("*").eq("id",1).maybeSingle();if(error){$("scriptText").placeholder=error.message;return}$("scriptText").value=data?.body||""}
- $("saveScript").onclick=async()=>{if(!isAdmin())return;const {error}=await db.from("project_script").upsert({id:1,body:$("scriptText").value,updated_by:currentUser.id,updated_at:new Date().toISOString()});if(error)alert(error.message);else alert("Сценарий сохранён.")};
+ let episodeScripts={}, legacyScript="", scriptDataLoaded=false;
+ function parseScriptBody(body){
+   episodeScripts={};legacyScript="";
+   if(!body)return;
+   try{const parsed=JSON.parse(body);if(parsed&&parsed.__format==="episode_scripts_v1"){episodeScripts=parsed.scripts||{};legacyScript=parsed.legacy||"";return}}catch(e){}
+   // Совместимость со старой общей версией сценария: сохраняем её отдельно, не теряя текст.
+   legacyScript=body;
+ }
+ function populateScriptEpisodes(){
+   const select=$("scriptEpisodeSelect");if(!select)return;
+   const previous=select.value;
+   select.innerHTML='<option value="">Выбери серию…</option>'+episodes.map(e=>`<option value="${esc(e.id)}">${esc(e.episode_number||"Серия без номера")} — ${esc(e.title)}</option>`).join("")+(legacyScript?' <option value="__legacy">Общий сценарий (старая версия)</option>':'');
+   if(previous&&[...select.options].some(o=>o.value===previous))select.value=previous;
+   else if(episodes.length)select.value=episodes[0].id;
+   showSelectedScript();
+ }
+ function showSelectedScript(){
+   const selected=$("scriptEpisodeSelect").value;
+   $("scriptText").value=selected==="__legacy"?legacyScript:(selected?(episodeScripts[selected]||""):"");
+   $("scriptText").placeholder=selected?"Сцена 1\nПерсонаж: реплика...":"Сначала выбери серию";
+   $("scriptText").disabled=!selected;
+   $("saveScript").disabled=!isAdmin()||!selected;
+   status("scriptStatus",selected==="__legacy"?"Это прежний общий сценарий. Новые сценарии сохраняй отдельно для каждой серии.":selected?"Сценарий выбранной серии.":"Добавь серию во вкладке «Серии», затем выбери её здесь.");
+ }
+ async function loadScript(){const {data,error}=await db.from("project_script").select("*").eq("id",1).maybeSingle();if(error){$("scriptText").placeholder=error.message;return}parseScriptBody(data?.body||"");scriptDataLoaded=true;populateScriptEpisodes();}
+ $("scriptEpisodeSelect").onchange=showSelectedScript;
+ $("saveScript").onclick=async()=>{
+   if(!isAdmin())return;const selected=$("scriptEpisodeSelect").value;if(!selected)return;
+   const text=$("scriptText").value;
+   if(selected==="__legacy")legacyScript=text;else episodeScripts[selected]=text;
+   const body=JSON.stringify({__format:"episode_scripts_v1",scripts:episodeScripts,legacy:legacyScript});
+   const {error}=await db.from("project_script").upsert({id:1,body,updated_by:currentUser.id,updated_at:new Date().toISOString()});
+   if(error)alert(error.message);else status("scriptStatus","Сценарий сохранён.");
+ };
  async function loadUsers(){if(!isAdmin())return;const {data,error}=await db.from("profiles").select("id,username,display_name,role,email,created_at").order("created_at");if(error){$("userList").textContent=error.message;return}
    $("statUsers").textContent=(data||[]).length;
    $("userList").innerHTML=(data||[]).map(u=>`<div class="dataEntry"><div><b>${esc(u.display_name||"Без имени")}</b><br><small>Логин: ${esc(u.username||"не назначен")} · ${esc(u.email||"")}</small></div><div class="adminActions"><select data-role="${u.id}"><option value="member" ${u.role==="member"?"selected":""}>Участник</option><option value="admin" ${u.role==="admin"?"selected":""}>Администратор</option></select><button class="alt" data-role-save="${u.id}">Сохранить роль</button></div></div>`).join("");
@@ -692,7 +724,7 @@ section{padding:62px 0}
  };
  $("cancelNewsEdit").onclick=clearNewsForm;
  async function deleteNewsPost(id){if(!isAdmin()||!confirm("Удалить эту новость?"))return;newsPosts=newsPosts.filter(n=>n.id!==id);await persistNewsPosts();if(editingNewsId===id)clearNewsForm()}
- async function loadAll(){await Promise.all([loadShows(),loadShoots(),loadScript(),loadHomepageContent(),loadNewsPosts(),isAdmin()?loadUsers():Promise.resolve(),isAdmin()?loadPosterSetting():Promise.resolve()]);await loadEpisodes()}
+ async function loadAll(){await Promise.all([loadShows(),loadShoots(),loadHomepageContent(),loadNewsPosts(),isAdmin()?loadUsers():Promise.resolve(),isAdmin()?loadPosterSetting():Promise.resolve()]);await loadEpisodes();await loadScript()}
  init();
 })();
 </script>
